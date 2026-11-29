@@ -1,0 +1,72 @@
+{
+  "voice": {
+    "provider": "gemini",
+    "voiceName": "Puck",
+    "speed": 1.05,
+    "style": "Bahasa Indonesia santai, tempo cepat, energik, kayak narator video pendek yang lagi cerita ke teman. Kalimat nyambung tanpa jeda panjang. Kaget di bagian sumur kering, gembira di bagian hujan",
+    "oneTake": true
+  },
+  "scenes": [
+    {
+      "narration": "Kenapa sumur bisa kering?",
+      "audio": "audio/591046c959f70403.wav",
+      "audioDelaySeconds": 0.25,
+      "audioDurationSeconds": 1.798,
+      "captions": [
+        {
+          "text": "Kenapa sumur bisa kering?",
+          "startSeconds": 0.25,
+          "endSeconds": 2.01
+        }
+      ],
+      "durationInSeconds": 2.5
+    },
+    {
+      "narration": "Airnya datang dari air tanah.",
+      "audio": "audio/91ec33ff62f1ef99.wav",
+      "audioDelaySeconds": 0.25,
+      "audioDurationSeconds": 2.368,
+      "captions": [
+        {
+          "text": "Airnya datang dari air tanah.",
+          "startSeconds": 0.25,
+          "endSeconds": 2.618
+        }
+      ],
+      "durationInSeconds": 3.07
+    },
+    {
+      "narration": "Pas kemarau, air tanah turun terus, sampai di bawah dasar sumur!",
+      "audio": "audio/7c00ca7eda824b19.wav",
+      "audioDelaySeconds": 0.25,
+      "audioDurationSeconds": 4.764,
+      "captions": [
+        {
+          "text": "Pas kemarau, air tanah turun terus,",
+          "startSeconds": 0.25,
+          "endSeconds": 2.92
+        },
+        {
+          "text": "sampai di bawah dasar sumur!",
+          "startSeconds": 2.92,
+          "endSeconds": 5
+        }
+      ],
+      "durationInSeconds": 5.47
+    },
+    {
+      "narration": "Begitu hujan, airnya naik lagi!",
+      "audio": "audio/7696dfc6b6758ba4.wav",
+      "audioDelaySeconds": 0.25,
+      "audioDurationSeconds": 3.38,
+      "captions": [
+        {
+          "text": "Begitu hujan, airnya naik lagi!",
+          "startSeconds": 0.25,
+          "endSeconds": 3.55
+        }
+      ],
+      "durationInSeconds": 4.08
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[voiceover] oneTake: membuat suara 4 bagian sekaligus (152 karakter, voice Puck)...
+[voiceover] take dipotong di detik: 1.80, 4.16, 8.93 dari 12.31
+[voiceover] scene 1: pakai cache audio/591046c959f70403.wav
+[voiceover] scene 2: pakai cache audio/91ec33ff62f1ef99.wav
+[voiceover] scene 3: pakai cache audio/7c00ca7eda824b19.wav
+[voiceover] scene 4: pakai cache audio/7696dfc6b6758ba4.wav
+[voiceover] selesai: 4 dibuat, 4 dari cache -> tes-suara/resolved.json
