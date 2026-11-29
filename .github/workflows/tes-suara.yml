@@ -1,0 +1,41 @@
+name: Tes Suara Gemini
+
+# Hanya jalan di branch uji coba. Tidak terkait render video utama.
+on:
+  push:
+    branches: [tes-suara-gemini]
+    paths:
+      - "tes-suara/input.json"
+      - ".github/workflows/tes-suara.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  suara:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+      - name: Install ffmpeg
+        timeout-minutes: 6
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: Buat suara
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -o pipefail
+          node scripts/generate-voiceover.mjs tes-suara/input.json tes-suara/resolved.json 2>&1 | tee tes-suara/log.txt
+      - name: Simpan hasil ke branch ini
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tes-suara
+          git add public/audio
+          git diff --cached --quiet || git commit -m "chore: hasil tes suara Gemini"
+          git push origin HEAD:tes-suara-gemini

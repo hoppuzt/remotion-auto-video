@@ -1,0 +1,15 @@
+{
+  "voice": {
+    "provider": "gemini",
+    "voiceName": "Puck",
+    "speed": 1.05,
+    "style": "Bahasa Indonesia santai, tempo cepat, energik, kayak narator video pendek yang lagi cerita ke teman. Kalimat nyambung tanpa jeda panjang. Kaget di bagian sumur kering, gembira di bagian hujan",
+    "oneTake": true
+  },
+  "scenes": [
+    { "narration": "Kenapa sumur bisa kering?" },
+    { "narration": "Airnya datang dari air tanah." },
+    { "narration": "Pas kemarau, air tanah turun terus, sampai di bawah dasar sumur!" },
+    { "narration": "Begitu hujan, airnya naik lagi!" }
+  ]
+}
