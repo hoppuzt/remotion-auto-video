@@ -9,14 +9,11 @@
     "provider": "gemini",
     "voiceName": "Puck",
     "speed": 1.08,
-    "style": "satu narator pria yang sama dari awal sampai akhir, nada, warna suara, dan tingkat energi konsisten. Gaya teman ngobrol yang jenaka, santai tapi tempo cepat, kalimat nyambung tanpa jeda panjang",
-    "oneTake": true
+    "style": "satu narator pria yang sama dari awal sampai akhir, energik, ramah, tempo cepat, seperti teman ngasih tahu hal menarik, tanpa jeda panjang"
   },
   "music": {
     "track": "calm",
-    "volume": 0.05,
-    "fadeInSeconds": 0.8,
-    "fadeOutSeconds": 1.2
+    "volume": 0.0
   },
   "defaultSfx": "none",
   "theme": {
@@ -28,83 +25,60 @@
   },
   "scenes": [
     {
-      "type": "stage",
-      "stage": "bk2Hook",
-      "durationInSeconds": 5,
-      "narration": "Jam dua pagi. Broki bilang cuma ngecek satu story mantan. Itu story yang kelima.",
-      "highlight": [
-        "Jam dua pagi",
-        "kelima"
-      ]
+      "type": "text",
+      "durationInSeconds": 2,
+      "title": "Ep1",
+      "narration": "Udah hujan, kok sumur masih kering?",
+      "text": "Udah hujan, kok sumur masih kering?"
     },
     {
-      "type": "stage",
-      "stage": "bk2Alasan",
-      "durationInSeconds": 5,
-      "narration": "Alasannya selalu sama, cuma pengen tahu dia baik-baik aja. Padahal yang dicari bukan kabar. Yang dicari tanda kalau dia juga masih kepikiran.",
-      "highlight": [
-        "baik-baik aja",
-        "tanda"
-      ]
+      "type": "text",
+      "durationInSeconds": 2,
+      "title": "Ep1",
+      "narration": "Sumur ngambil air yang ada di dalam tanah.",
+      "text": "Sumur ngambil air yang ada di dalam tanah."
     },
     {
-      "type": "stage",
-      "stage": "bk2Isi",
-      "durationInSeconds": 5,
-      "narration": "Dan hasilnya? Foto kopi. Kucing. Mi instan. Nggak ada pesan rahasia buat Broki.",
-      "highlight": [
-        "kopi",
-        "Kucing",
-        "Mi instan",
-        "pesan rahasia"
-      ]
+      "type": "text",
+      "durationInSeconds": 2,
+      "title": "Ep1",
+      "narration": "Pas kemarau panjang, air itu turun sampai di bawah dasar sumur.",
+      "text": "Pas kemarau panjang, air itu turun sampai di bawah dasar sumur."
     },
     {
-      "type": "stage",
-      "stage": "bk2Psiko",
-      "durationInSeconds": 5,
-      "narration": "Ada penelitian yang nemuin, orang yang rajin ngecek Facebook mantannya cenderung lebih tertekan setelah putus, lebih sering kangen, dan lebih susah berkembang. Ini baru hubungan, belum tentu sebab-akibat. Tapi lumayan jadi alasan buat berhenti ngecek.",
-      "highlight": [
-        "tertekan",
-        "kangen",
-        "berkembang",
-        "hubungan"
-      ]
+      "type": "text",
+      "durationInSeconds": 2,
+      "title": "Ep1",
+      "narration": "Hujan yang baru datang belum tentu nyampe ke situ.",
+      "text": "Hujan yang baru datang belum tentu nyampe ke situ."
     },
     {
-      "type": "stage",
-      "stage": "bk2Mute",
-      "durationInSeconds": 5,
-      "narration": "Broki udah mute. Terus buka lewat akun kedua. Katanya sih biar adil.",
-      "highlight": [
-        "mute",
-        "akun kedua",
-        "adil"
-      ]
+      "type": "text",
+      "durationInSeconds": 2,
+      "title": "Ep1",
+      "narration": "Sebagian ngalir ke got, sebagian ditahan tanah atau diisap akar.",
+      "text": "Sebagian ngalir ke got, sebagian ditahan tanah atau diisap akar."
     },
     {
-      "type": "stage",
-      "stage": "bk2Solusi",
-      "durationInSeconds": 5,
-      "narration": "Jadi mute dulu. Bukan buat pura-pura kuat, tapi biar perasaanmu sempat tenang. Abis itu cari kesibukan lain, jalan sore atau telepon temen, apa aja.",
-      "highlight": [
-        "mute",
-        "tenang",
-        "kesibukan lain",
-        "jalan sore",
-        "telepon temen"
-      ]
+      "type": "text",
+      "durationInSeconds": 2,
+      "title": "Ep1",
+      "narration": "Sisanya turun pelan-pelan.",
+      "text": "Sisanya turun pelan-pelan."
     },
     {
-      "type": "stage",
-      "stage": "bk2Tutup",
-      "durationInSeconds": 5,
-      "narration": "Move on itu bukan soal lupa. Cuma soal berhenti ngecek. Masih banyak isi kepala Broki yang lucu, jangan sampai ketinggalan episode berikutnya.",
-      "highlight": [
-        "Move on",
-        "berhenti ngecek",
-        "isi kepala"
-      ]
+      "type": "text",
+      "durationInSeconds": 2,
+      "title": "Ep1",
+      "narration": "Coba cek: ikat pemberat di tali, ukur tinggi airnya tiap tiga hari.",
+      "text": "Coba cek: ikat pemberat di tali, ukur tinggi airnya tiap tiga hari."
+    },
+    {
+      "type": "text",
+      "durationInSeconds": 2,
+      "title": "Ep1",
+      "narration": "Ukur dari atas aja, jangan turun ke sumur!",
+      "text": "Ukur dari atas aja, jangan turun ke sumur!"
     }
   ]
 }
