@@ -26,101 +26,87 @@
   "scenes": [
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Udah hujan, kok sumur masih kering?",
-      "narration": "Udah hujan, kok sumur masih kering?"
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Bono lagi pusing nih. Pompanya bunyi, tapi kran nggak keluar air.",
+      "narration": "Bono lagi pusing nih. Pompanya bunyi, tapi kran nggak keluar air."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Sumur ngambil air yang ada di dalam tanah.",
-      "narration": "Sumur ngambil air yang ada di dalam tanah."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Di dalam pompa ada baling-baling yang muter buat nyedot air.",
+      "narration": "Di dalam pompa ada baling-baling yang muter buat nyedot air."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Pas kemarau panjang, air itu turun sampai di bawah dasar sumur.",
-      "narration": "Pas kemarau panjang, air itu turun sampai di bawah dasar sumur."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Tapi baling-baling cuma bisa nyedot kalau ruangannya udah penuh air.",
+      "narration": "Tapi baling-baling cuma bisa nyedot kalau ruangannya udah penuh air."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Soalnya selama kemarau air terus kepakai, dan nggak ada hujan yang ngisi lagi.",
-      "narration": "Soalnya selama kemarau air terus kepakai, dan nggak ada hujan yang ngisi lagi."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Kalau isinya angin, dia muter kosong. Bunyinya jalan, airnya nggak naik.",
+      "narration": "Kalau isinya angin, dia muter kosong. Bunyinya jalan, airnya nggak naik."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Hujan yang baru datang belum tentu nyampe ke situ.",
-      "narration": "Hujan yang baru datang belum tentu nyampe ke situ."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Angin bisa masuk dari sambungan pipa isap yang kendor atau bocor.",
+      "narration": "Angin bisa masuk dari sambungan pipa isap yang kendor atau bocor."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Tanah yang kering nyerap dulu buat dirinya sendiri, baru sisanya turun ke bawah.",
-      "narration": "Tanah yang kering nyerap dulu buat dirinya sendiri, baru sisanya turun ke bawah."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Atau dari klep di ujung pipa yang nggak nutup rapat, jadi air di pipa balik turun.",
+      "narration": "Atau dari klep di ujung pipa yang nggak nutup rapat, jadi air di pipa balik turun."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Sebagian ngalir ke got, sebagian ditahan tanah atau diisap akar.",
-      "narration": "Sebagian ngalir ke got, sebagian ditahan tanah atau diisap akar."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Pompanya nggak rusak, cuma kehilangan air pancingan.",
+      "narration": "Pompanya nggak rusak, cuma kehilangan air pancingan."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Sisanya turun pelan-pelan.",
-      "narration": "Sisanya turun pelan-pelan."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Coba cek: cabut colokan dulu, terus buka sekrup pancingan di atas pompa.",
+      "narration": "Coba cek: cabut colokan dulu, terus buka sekrup pancingan di atas pompa."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Bisa berminggu-minggu sampai air di bawah sana naik lagi.",
-      "narration": "Bisa berminggu-minggu sampai air di bawah sana naik lagi."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Isi air sampai penuh, tutup rapat, baru colok lagi.",
+      "narration": "Isi air sampai penuh, tutup rapat, baru colok lagi."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Coba cek: ikat pemberat di tali, ukur tinggi airnya tiap tiga hari.",
-      "narration": "Coba cek: ikat pemberat di tali, ukur tinggi airnya tiap tiga hari."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Kalau air langsung keluar, berarti masalahnya angin masuk. Cek sambungan pipanya.",
+      "narration": "Kalau air langsung keluar, berarti masalahnya angin masuk. Cek sambungan pipanya."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Ukur dari atas aja, jangan turun ke sumur!",
-      "narration": "Ukur dari atas aja, jangan turun ke sumur!"
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Jangan biarin pompa nyala kosong lama-lama, nanti panas dan cepat rusak.",
+      "narration": "Jangan biarin pompa nyala kosong lama-lama, nanti panas dan cepat rusak."
     },
     {
       "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Kalau tinggi airnya makin naik dari ukuran sebelumnya, berarti air tanah mulai pulih.",
-      "narration": "Kalau tinggi airnya makin naik dari ukuran sebelumnya, berarti air tanah mulai pulih."
-    },
-    {
-      "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Kalau tetap turun, bisa jadi sumurnya kurang dalam. Tanya tukang sumur.",
-      "narration": "Kalau tetap turun, bisa jadi sumurnya kurang dalam. Tanya tukang sumur."
-    },
-    {
-      "type": "text",
-      "durationInSeconds": 2,
-      "title": "Ep1",
-      "text": "Kirim ke tetangga yang sumurnya lagi kering.",
-      "narration": "Kirim ke tetangga yang sumurnya lagi kering."
+      "durationInSeconds": 4,
+      "title": "Ep2",
+      "text": "Kirim ke tetangga yang pompanya lagi ngadat.",
+      "narration": "Kirim ke tetangga yang pompanya lagi ngadat."
     }
   ]
 }
