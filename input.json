@@ -3,108 +3,163 @@
   "subtitles": true,
   "motion": "flow",
   "plainBackground": true,
-  "hideChrome": true,
-  "captionStyle": "typewriter",
   "voice": {
     "provider": "gemini",
-    "voiceName": "Puck",
-    "speed": 1.08,
-    "style": "satu narator pria yang sama dari awal sampai akhir, nada, warna suara, dan tingkat energi konsisten. Gaya teman ngobrol yang jenaka, santai tapi tempo cepat, kalimat nyambung tanpa jeda panjang",
-    "oneTake": true
+    "voiceName": "Sulafat",
+    "speed": 1.15,
+    "style": "bicara dengan tempo cepat, energik, dan ringkas seperti pembawa kuis yang antusias, kalimat langsung nyambung tanpa jeda panjang"
   },
   "music": {
-    "track": "calm",
-    "volume": 0.05,
-    "fadeInSeconds": 0.8,
-    "fadeOutSeconds": 1.2
+    "track": "upbeat"
   },
   "defaultSfx": "none",
   "theme": {
-    "background": "#1E2147",
-    "primary": "#E8743B",
-    "accent": "#8BD450",
-    "text": "#FFF6E5",
+    "background": "#E8F7FC",
+    "primary": "#35D0E8",
+    "accent": "#FF8A3D",
+    "text": "#0B2A3F",
     "font": "Poppins"
   },
   "scenes": [
     {
       "type": "stage",
-      "stage": "bk2Hook",
-      "durationInSeconds": 5,
-      "narration": "Jam dua pagi. Broki bilang cuma ngecek satu story mantan. Itu story yang kelima.",
+      "stage": "biHook",
+      "labels": [
+        "Mitos atau Fakta?",
+        "DANAU BAIKAL"
+      ],
+      "kicker": "Danau Baikal",
       "highlight": [
-        "Jam dua pagi",
-        "kelima"
-      ]
+        "Piko",
+        "enam",
+        "mitos",
+        "fakta"
+      ],
+      "narration": "Danau Baikal di Rusia, danau yang katanya serba paling. Aku Piko, si pin peta, dan aku cek enam klaim soal danau ini. Mitos, atau sebagian benar, atau fakta? Gas!",
+      "delivery": "cepat dan energik, pembukaan kuis",
+      "durationInSeconds": 7
     },
     {
       "type": "stage",
-      "stage": "bk2Alasan",
-      "durationInSeconds": 5,
-      "narration": "Alasannya selalu sama, cuma pengen tahu dia baik-baik aja. Padahal yang dicari bukan kabar. Yang dicari tanda kalau dia juga masih kepikiran.",
+      "stage": "biDalam",
+      "labels": [
+        "Danau terdalam di dunia?",
+        "FAKTA"
+      ],
+      "kicker": "Klaim 1",
       "highlight": [
-        "baik-baik aja",
-        "tanda"
-      ]
+        "seribu enam ratus",
+        "satu setengah",
+        "fakta"
+      ],
+      "narration": "Satu. Baikal danau terdalam di dunia. Tebak dulu. Dasarnya sekitar seribu enam ratus meter dari permukaan, lebih dari satu setengah kilometer ke bawah. Vonisnya: fakta!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 12
     },
     {
       "type": "stage",
-      "stage": "bk2Isi",
-      "durationInSeconds": 5,
-      "narration": "Dan hasilnya? Foto kopi. Kucing. Mi instan. Nggak ada pesan rahasia buat Broki.",
+      "stage": "biLuas",
+      "labels": [
+        "Danau terluas di dunia?",
+        "MITOS"
+      ],
+      "kicker": "Klaim 2",
       "highlight": [
-        "kopi",
-        "Kucing",
-        "Mi instan",
-        "pesan rahasia"
-      ]
+        "tiga puluh satu ribu",
+        "ketujuh",
+        "Kaspia",
+        "mitos"
+      ],
+      "narration": "Dua. Baikal danau terluas di dunia. Benar nggak ya? Luasnya sekitar tiga puluh satu ribu kilometer persegi, cuma urutan ketujuh. Kaspia dan Danau Superior jauh lebih luas. Vonisnya: mitos!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 12
     },
     {
       "type": "stage",
-      "stage": "bk2Psiko",
-      "durationInSeconds": 5,
-      "narration": "Ada penelitian yang nemuin, orang yang rajin ngecek Facebook mantannya cenderung lebih tertekan setelah putus, lebih sering kangen, dan lebih susah berkembang. Ini baru hubungan, belum tentu sebab-akibat. Tapi lumayan jadi alasan buat berhenti ngecek.",
+      "stage": "biAir",
+      "labels": [
+        "Simpan 20% air tawar dunia?",
+        "FAKTA"
+      ],
+      "kicker": "Klaim 3",
       "highlight": [
-        "tertekan",
-        "kangen",
-        "berkembang",
-        "hubungan"
-      ]
+        "dua puluh persen",
+        "masih cair",
+        "fakta"
+      ],
+      "narration": "Tiga. Baikal menyimpan dua puluh persen air tawar dunia. Tebak dulu. Maksudnya air tawar yang masih cair, bukan yang terkunci di es kutub. Satu danau ini isinya seperlima air tawar bumi. Vonisnya: fakta!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 12
     },
     {
       "type": "stage",
-      "stage": "bk2Mute",
-      "durationInSeconds": 5,
-      "narration": "Broki udah mute. Terus buka lewat akun kedua. Katanya sih biar adil.",
+      "stage": "biNerpa",
+      "labels": [
+        "Anjing laut cuma di laut?",
+        "MITOS"
+      ],
+      "kicker": "Klaim 4",
       "highlight": [
-        "mute",
-        "akun kedua",
-        "adil"
-      ]
+        "nerpa",
+        "delapan puluh ribu",
+        "dua juta tahun",
+        "mitos"
+      ],
+      "narration": "Empat. Anjing laut cuma hidup di laut. Benar nggak ya? Di Baikal ada nerpa, anjing laut air tawar. Jumlahnya sekitar delapan puluh ribu sampai seratus ribu ekor, dan sudah dua juta tahun tinggal di sana. Vonisnya: mitos!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 12
     },
     {
       "type": "stage",
-      "stage": "bk2Solusi",
-      "durationInSeconds": 5,
-      "narration": "Jadi mute dulu. Bukan buat pura-pura kuat, tapi biar perasaanmu sempat tenang. Abis itu cari kesibukan lain, jalan sore atau telepon temen, apa aja.",
+      "stage": "biJernih",
+      "labels": [
+        "Air jernih, langsung bisa diminum?",
+        "SEBAGIAN BENAR"
+      ],
+      "kicker": "Klaim 5",
       "highlight": [
-        "mute",
-        "tenang",
-        "kesibukan lain",
-        "jalan sore",
-        "telepon temen"
-      ]
+        "empat puluh meter",
+        "Tapi ada",
+        "sebagian"
+      ],
+      "narration": "Lima. Air Baikal jernih dan langsung bisa diminum. Tebak dulu. Jernihnya betulan, pandangan tembus sampai sekitar empat puluh meter. Tapi ada daerah yang tercemar, jadi jangan asal minum. Vonisnya: sebagian benar!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 12
     },
     {
       "type": "stage",
-      "stage": "bk2Tutup",
-      "durationInSeconds": 5,
-      "narration": "Move on itu bukan soal lupa. Cuma soal berhenti ngecek. Masih banyak isi kepala Broki yang lucu, jangan sampai ketinggalan episode berikutnya.",
+      "stage": "biSamudra",
+      "labels": [
+        "Baikal jadi samudra baru?",
+        "SEBAGIAN BENAR"
+      ],
+      "kicker": "Klaim 6",
       "highlight": [
-        "Move on",
-        "berhenti ngecek",
-        "isi kepala"
-      ]
+        "satu sampai dua senti",
+        "belum ada",
+        "sebagian"
+      ],
+      "narration": "Enam. Baikal bakal jadi samudra baru. Benar nggak ya? Dua sisi tepinya menjauh sekitar satu sampai dua senti per tahun, dan ahli menyebutnya calon samudra. Tapi belum ada kepastian kapan. Vonisnya: sebagian benar!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 13
+    },
+    {
+      "type": "stage",
+      "stage": "biTutup",
+      "labels": [
+        "Skor Danau Baikal",
+        "Daerah mana berikutnya?"
+      ],
+      "kicker": "Skor",
+      "highlight": [
+        "dua mitos",
+        "dua sebagian",
+        "dua fakta",
+        "komentar"
+      ],
+      "narration": "Skor akhir Baikal: dua mitos, dua sebagian benar, dua fakta. Daerah mana yang mau aku cek berikutnya? Tulis di komentar!",
+      "delivery": "cepat dan energik, penutup",
+      "durationInSeconds": 8
     }
   ]
 }

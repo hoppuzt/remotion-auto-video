@@ -3,6 +3,7 @@ import { continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfi
 import { PHONE_DESIGN, PHONE_LT, PHONE_STAGES } from "./PhoneStages";
 import { ISLANDIA_DESIGN, ISLANDIA_LT, ISLANDIA_STAGES } from "./IslandiaStages";
 import { BHUTAN_DESIGN, BHUTAN_LT, BHUTAN_STAGES } from "./BhutanStages";
+import { BAIKAL_DESIGN, BAIKAL_LT, BAIKAL_STAGES, BaikalBackdrop, BaikalFront } from "./BaikalStages";
 import { ATACAMA_DESIGN, ATACAMA_LT, ATACAMA_STAGES, AtacamaBackdrop, AtacamaFront } from "./AtacamaStages";
 import { RAPANUI_DESIGN, RAPANUI_LT, RAPANUI_STAGES, RapaNuiBackdrop } from "./RapaNuiStages";
 import { ANTARTIKA_DESIGN, ANTARTIKA_LT, ANTARTIKA_STAGES, AntartikaBackdrop } from "./AntartikaStages";
@@ -74,6 +75,7 @@ const LT: Record<StageName, number[]> = {
   ...RAPANUI_LT,
   ...ATACAMA_LT,
   ...BROKI_LT,
+  ...BAIKAL_LT,
 };
 
 const backOut = (v: number) => {
@@ -616,6 +618,7 @@ const STAGES: Record<StageName, React.FC<Ctx>> = {
   ...RAPANUI_STAGES,
   ...ATACAMA_STAGES,
   ...(Object.fromEntries(BROKI_STAGE_NAMES.map((n) => [n, () => null])) as unknown as Record<BrokiStageName, React.FC<Ctx>>),
+  ...BAIKAL_STAGES,
 };
 
 /** Durasi (detik) yang dipakai saat adegan dirancang; waktu animasi diregangkan ke durasi scene sebenarnya. */
@@ -633,6 +636,7 @@ const DESIGN_SECONDS: Record<StageName, number> = {
   ...RAPANUI_DESIGN,
   ...ATACAMA_DESIGN,
   ...BROKI_DESIGN,
+  ...BAIKAL_DESIGN,
 };
 
 const speedFor = (stage: StageName, durationInFrames: number, fps: number) =>
@@ -680,15 +684,17 @@ export const StageView: React.FC<{ stage: StageName; labels?: string[]; theme: T
     {/^an/.test(stage) ? <AntartikaBackdrop stage={stage} /> : null}
     {/^rn/.test(stage) ? <RapaNuiBackdrop stage={stage} /> : null}
     {/^at/.test(stage) ? <AtacamaBackdrop stage={stage} durationInFrames={durationInFrames} /> : null}
+    {/^bi[A-Z]/.test(stage) ? <BaikalBackdrop stage={stage} durationInFrames={durationInFrames} /> : null}
     <svg
       width={STAGE_W}
       height={STAGE_H}
       viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
-      style={{ position: "absolute", left: 0, top: 170, overflow: /^(hp|is|bt|an|rn|at)/.test(stage) ? "visible" : undefined }}
+      style={{ position: "absolute", left: 0, top: 170, overflow: /^(hp|is|bt|an|rn|at|bi)/.test(stage) ? "visible" : undefined }}
     >
       <Draw t={(frame / fps) * speed} theme={theme} labels={labels} cue={makeCue(captions, speed)} />
     </svg>
     {/^at/.test(stage) ? <AtacamaFront stage={stage} /> : null}
+    {/^bi[A-Z]/.test(stage) ? <BaikalFront stage={stage} /> : null}
     </>
   );
 };
