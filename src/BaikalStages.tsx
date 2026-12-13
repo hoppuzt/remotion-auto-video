@@ -45,7 +45,7 @@ const BACK: Record<BaikalStageName, Back> = {
   biDalam: { clip: "dalam", dur: 12 },
   biLuas: { clip: "luas", dur: 11 },
   biAir: { clip: "air", dur: 12 },
-  biNerpa: { clip: "nerpa", dur: 10 },
+  biNerpa: { clip: "nerpa", dur: 14 },
   biJernih: { clip: "jernih", dur: 11 },
   biSamudra: { clip: "samudra", dur: 11 },
   biTutup: { clip: "hook", dur: 8, from: 90, tint: "rgba(11,42,63,0.5)" },
