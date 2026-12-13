@@ -92,8 +92,8 @@ export const BaikalFront: React.FC<{ stage: string }> = ({ stage }) => {
     case "biHook":
       return <div style={{ ...box, background: INK, opacity: 1 - ease(f / 12) }} />;
     case "biDalam":
-      // tirai air turun dari atas, menyingkap ke bawah
-      return <div style={{ ...box, background: "#1D7FA8", clipPath: `polygon(0 ${u * 100}%, 100% ${u * 100}%, 100% 100%, 0 100%)` }} />;
+      // tanpa transisi: kamera zoom dari peta langsung menyelam ke dalam danau
+      return null;
     case "biLuas": {
       const r = u * 1400;
       return <div style={{ ...box, background: `radial-gradient(circle at 50% 55%, transparent ${r}px, ${ICE} ${r + 3}px)` }} />;
