@@ -41,14 +41,14 @@ type Back = { clip: string; dur: number; from?: number; tint?: string };
 
 // dur = panjang klip (detik, sudah diperlambat ke panjang scene); setelah itu frame terakhir ditahan
 const BACK: Record<BaikalStageName, Back> = {
-  biHook: { clip: "hook", dur: 8 },
+  biHook: { clip: "peta", dur: 11 },
   biDalam: { clip: "dalam", dur: 12 },
   biLuas: { clip: "luas", dur: 11 },
   biAir: { clip: "air", dur: 12 },
   biNerpa: { clip: "nerpa", dur: 14 },
   biJernih: { clip: "jernih", dur: 11 },
   biSamudra: { clip: "samudra", dur: 11 },
-  biTutup: { clip: "hook", dur: 8, from: 90, tint: "rgba(11,42,63,0.5)" },
+  biTutup: { clip: "es", dur: 8, from: 90, tint: "rgba(11,42,63,0.5)" },
 };
 
 const FPS = 30;
@@ -238,8 +238,8 @@ const Hook: React.FC<Ctx> = (ctx) => {
       <Big t={t} at={cu("Mitos, atau", 5.4)} y={200} size={52} rot={-4}>MITOS</Big>
       <Big t={t} at={cu("atau sebagian", 6)} y={256} size={32} fill={YEL} sw={8}>atau</Big>
       <Big t={t} at={cu("atau fakta", 5.7)} y={352} size={98} fill={YEL} rot={3} sw={14}>FAKTA?</Big>
-      <Chip x={50} y={384} w={440} h={78} k={pop(t, cu("Danau Baikal", 0.3))} fill={CYAN} color={INK} size={36}>DANAU BAIKAL</Chip>
-      <PikoM id="p-bhook" x={214} y={688} s={0.26} t={t} at={cu("Aku Piko", 3.2)} happyAt={99} wave />
+      <Chip x={30} y={384} w={480} h={78} k={pop(t, cu("Mitos, atau", 5.4) - 0.1)} fill={CYAN} color={INK} size={32}>DANAU BAIKAL, RUSIA</Chip>
+      <PikoM id="p-bhook" x={372} y={690} s={0.24} t={t} at={cu("Aku Piko", 3.2)} happyAt={99} wave />
     </M>
   );
 };
@@ -269,20 +269,10 @@ const Luas: React.FC<Ctx> = (ctx) => {
   const { t, labels } = ctx;
   const cu = cueOf(ctx);
   const V = cu("Vonisnya", 11);
-  const tL = cu("tiga puluh satu ribu", 4.0), tR = cu("ketujuh", 6.4), tK = cu("Kaspia", 7.4);
-  const a = ease(seg(t, tR - 0.2, tR + 0.8));
-  return (
+    return (
     <M>
       <Head t={t} a="Danau terluas" b="DI DUNIA?" cb={CYAN} />
-      <Chip x={60} y={236} w={420} h={44} k={pop(t, tL)} size={19}>31.722 kilometer persegi</Chip>
-      <g opacity={clamp01(a * 1.5)} transform={`translate(270 660) scale(${0.5 + 0.5 * a}) translate(-270 -660)`}>
-        <rect x={150} y={612} width={240} height={96} rx={30} fill={YEL} stroke={INK} strokeWidth={5} filter="url(#bk-sh)" />
-        <Tx x={270} y={668} size={56} fill={INK}>#7</Tx>
-        <Tx x={270} y={694} size={17} fill={INK} weight={800}>urutan luas danau</Tx>
-      </g>
-      <Chip x={40} y={290} w={460} h={44} k={pop(t, tK)} size={19} fill={CORAL} color="#FFFFFF">Kaspia dan Superior jauh lebih luas</Chip>
       <Stamp v={labels[1]} t={t} at={V} />
-      <PikoM id="p-bluas" x={400} y={700} s={0.22} t={t} at={V} happyAt={V} />
     </M>
   );
 };
