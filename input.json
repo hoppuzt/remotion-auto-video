@@ -14,151 +14,152 @@
   },
   "defaultSfx": "none",
   "theme": {
-    "background": "#E8F7FC",
-    "primary": "#35D0E8",
-    "accent": "#FF8A3D",
-    "text": "#0B2A3F",
+    "background": "#F3E9D2",
+    "primary": "#0F5C7A",
+    "accent": "#FF5A1F",
+    "text": "#1D2B3A",
     "font": "Poppins"
   },
   "scenes": [
     {
       "type": "stage",
-      "stage": "biHook",
+      "stage": "glHook",
       "labels": [
         "Mitos atau Fakta?",
-        "DANAU BAIKAL"
+        "KEPULAUAN GALAPAGOS"
       ],
-      "kicker": "Danau Baikal",
+      "kicker": "Kepulauan Galapagos",
       "highlight": [
         "Piko",
         "enam",
         "mitos",
         "fakta"
       ],
-      "narration": "Danau Baikal di Rusia, danau yang katanya serba paling. Aku Piko, si pin peta, dan aku cek enam klaim soal danau ini. Mitos, atau sebagian benar, atau fakta? Gas!",
-      "delivery": "cepat dan energik, pembukaan kuis",
+      "narration": "Kepulauan Galapagos, pulau tempat Darwin katanya menemukan teori evolusi. Aku Piko, si pin peta, dan aku cek enam klaim soal tempat ini. Mitos, atau sebagian benar, atau fakta? Gas!",
+      "delivery": "cepat dan energik",
       "durationInSeconds": 11
     },
     {
       "type": "stage",
-      "stage": "biDalam",
+      "stage": "glDarwin",
       "labels": [
-        "Danau terdalam di dunia?",
-        "FAKTA"
+        "Darwin temukan evolusi lewat burung finch?",
+        "MITOS"
       ],
       "kicker": "Klaim 1",
       "highlight": [
-        "seribu enam ratus",
-        "satu setengah",
-        "fakta"
-      ],
-      "narration": "Satu. Baikal danau terdalam di dunia. Tebak dulu. Dasarnya sekitar seribu enam ratus meter dari permukaan, lebih dari satu setengah kilometer ke bawah. Vonisnya: fakta!",
-      "delivery": "cepat dan energik",
-      "durationInSeconds": 12
-    },
-    {
-      "type": "stage",
-      "stage": "biLuas",
-      "labels": [
-        "Danau terluas di dunia?",
-        "MITOS"
-      ],
-      "kicker": "Klaim 2",
-      "highlight": [
-        "tiga puluh satu ribu",
-        "ketujuh",
-        "Kaspia",
+        "delapan belas tiga puluh lima",
+        "dicampur",
+        "bertahun-tahun",
         "mitos"
       ],
-      "narration": "Dua. Baikal danau terluas di dunia. Benar nggak ya? Luasnya sekitar tiga puluh satu ribu kilometer persegi, cuma urutan ketujuh. Kaspia dan Danau Superior jauh lebih luas. Vonisnya: mitos!",
-      "delivery": "cepat dan energik",
-      "durationInSeconds": 12
-    },
-    {
-      "type": "stage",
-      "stage": "biAir",
-      "labels": [
-        "Simpan 20% air tawar dunia?",
-        "FAKTA"
-      ],
-      "kicker": "Klaim 3",
-      "highlight": [
-        "dua puluh persen",
-        "masih cair",
-        "fakta"
-      ],
-      "narration": "Tiga. Baikal menyimpan dua puluh persen air tawar dunia. Tebak dulu. Maksudnya air tawar yang masih cair, bukan yang terkunci di es kutub. Satu danau ini isinya seperlima air tawar bumi. Vonisnya: fakta!",
-      "delivery": "cepat dan energik",
-      "durationInSeconds": 12
-    },
-    {
-      "type": "stage",
-      "stage": "biNerpa",
-      "labels": [
-        "Anjing laut cuma di laut?",
-        "MITOS"
-      ],
-      "kicker": "Klaim 4",
-      "highlight": [
-        "nerpa",
-        "delapan puluh ribu",
-        "dua juta tahun",
-        "mitos"
-      ],
-      "narration": "Empat. Anjing laut cuma hidup di laut. Benar nggak ya? Di Baikal ada nerpa, anjing laut air tawar. Jumlahnya sekitar delapan puluh ribu sampai seratus ribu ekor, dan sudah dua juta tahun tinggal di sana. Vonisnya: mitos!",
-      "delivery": "cepat dan energik",
-      "durationInSeconds": 12
-    },
-    {
-      "type": "stage",
-      "stage": "biJernih",
-      "labels": [
-        "Air jernih, langsung bisa diminum?",
-        "SEBAGIAN BENAR"
-      ],
-      "kicker": "Klaim 5",
-      "highlight": [
-        "empat puluh meter",
-        "Tapi ada",
-        "sebagian"
-      ],
-      "narration": "Lima. Air Baikal jernih dan langsung bisa diminum. Tebak dulu. Jernihnya betulan, pandangan tembus sampai sekitar empat puluh meter. Tapi ada daerah yang tercemar, jadi jangan asal minum. Vonisnya: sebagian benar!",
-      "delivery": "cepat dan energik",
-      "durationInSeconds": 12
-    },
-    {
-      "type": "stage",
-      "stage": "biSamudra",
-      "labels": [
-        "Baikal jadi samudra baru?",
-        "SEBAGIAN BENAR"
-      ],
-      "kicker": "Klaim 6",
-      "highlight": [
-        "satu sampai dua senti",
-        "belum ada",
-        "sebagian"
-      ],
-      "narration": "Enam. Baikal bakal jadi samudra baru. Benar nggak ya? Dua sisi tepinya menjauh sekitar satu sampai dua senti per tahun, dan ahli menyebutnya calon samudra. Tapi belum ada kepastian kapan. Vonisnya: sebagian benar!",
+      "narration": "Satu. Darwin menemukan evolusi di Galapagos, gara-gara burung finch. Tebak dulu. Dia mampir tahun delapan belas tiga puluh lima, tapi burungnya dicampur tanpa label pulau. Teorinya baru matang bertahun-tahun kemudian. Vonisnya: mitos!",
       "delivery": "cepat dan energik",
       "durationInSeconds": 13
     },
     {
       "type": "stage",
-      "stage": "biTutup",
+      "stage": "glKura",
       "labels": [
-        "Skor Danau Baikal",
+        "Kura-kura bisa hidup 100+ tahun?",
+        "FAKTA"
+      ],
+      "kicker": "Klaim 2",
+      "highlight": [
+        "seratus",
+        "Harriet",
+        "fakta"
+      ],
+      "narration": "Dua. Kura-kura raksasa Galapagos bisa hidup lebih dari seratus tahun. Benar nggak ya? Di alam liar mereka bisa lewat seratus tahun. Di penangkaran, si Harriet hidup sekitar seratus tujuh puluh lima tahun. Vonisnya: fakta!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 12
+    },
+    {
+      "type": "stage",
+      "stage": "glPenguin",
+      "labels": [
+        "Penguin cuma hidup di tempat dingin?",
+        "MITOS"
+      ],
+      "kicker": "Klaim 3",
+      "highlight": [
+        "khatulistiwa",
+        "arus laut dingin",
+        "dua ribu",
+        "mitos"
+      ],
+      "narration": "Tiga. Penguin cuma hidup di tempat dingin dekat kutub. Tebak dulu. Galapagos ada tepat di khatulistiwa, tapi arus laut dingin bikin penguin Galapagos bertahan di sini, sekitar dua ribu ekor. Vonisnya: mitos!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 12
+    },
+    {
+      "type": "stage",
+      "stage": "glGunung",
+      "labels": [
+        "Gunung api Galapagos sudah mati?",
+        "MITOS"
+      ],
+      "kicker": "Klaim 4",
+      "highlight": [
+        "enam gunung",
+        "pulau tertuanya",
+        "mitos"
+      ],
+      "narration": "Empat. Gunung api Galapagos sudah lama mati. Benar nggak ya? Sejak tahun seribu sembilan ratus sembilan puluh, enam gunung di sana sudah meletus. Pulau tertuanya pun baru sekitar tiga sampai empat juta tahun. Vonisnya: mitos!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 13
+    },
+    {
+      "type": "stage",
+      "stage": "glPemburu",
+      "labels": [
+        "Kura-kura hampir punah gara-gara pelaut?",
+        "SEBAGIAN BENAR"
+      ],
+      "kicker": "Klaim 5",
+      "highlight": [
+        "dua ratus ribu",
+        "empat spesies",
+        "dua puluh ribuan",
+        "sebagian benar"
+      ],
+      "narration": "Lima. Kura-kura raksasa hampir punah karena diburu pelaut. Tebak dulu. Di abad kesembilan belas, sekitar dua ratus ribu diburu buat makanan, dan empat spesies sudah punah. Tapi masih ada dua puluh ribuan di alam liar. Vonisnya: sebagian benar!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 13
+    },
+    {
+      "type": "stage",
+      "stage": "glIguana",
+      "labels": [
+        "Iguana laut berenang cari makan?",
+        "FAKTA"
+      ],
+      "kicker": "Klaim 6",
+      "highlight": [
+        "menyelam",
+        "bersin",
+        "nggak ada",
+        "fakta"
+      ],
+      "narration": "Enam. Iguana laut berenang cari makan di laut, dan cuma ada di Galapagos. Benar nggak ya? Mereka menyelam sampai tiga puluh meter buat makan rumput laut, lalu bersin keluar garamnya. Spesies ini nggak ada di tempat lain. Vonisnya: fakta!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 13
+    },
+    {
+      "type": "stage",
+      "stage": "glTutup",
+      "labels": [
+        "Skor Galapagos",
         "Daerah mana berikutnya?"
       ],
       "kicker": "Skor",
       "highlight": [
-        "dua mitos",
-        "dua sebagian",
-        "dua fakta",
-        "komentar"
+        "tiga mitos",
+        "satu sebagian benar",
+        "dua fakta"
       ],
-      "narration": "Skor akhir Baikal: dua mitos, dua sebagian benar, dua fakta. Daerah mana yang mau aku cek berikutnya? Tulis di komentar!",
-      "delivery": "cepat dan energik, penutup",
+      "narration": "Skor akhir: tiga mitos, satu sebagian benar, dua fakta. Daerah mana berikutnya? Tulis di komentar!",
+      "delivery": "cepat dan energik",
       "durationInSeconds": 8
     }
   ]
