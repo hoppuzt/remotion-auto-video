@@ -81,7 +81,12 @@ export const GALAPAGOS_STAGE_NAMES = [
   "glHook", "glDarwin", "glKura", "glPenguin", "glGunung", "glPemburu", "glIguana", "glTutup",
 ] as const;
 export type GalapagosStageName = (typeof GALAPAGOS_STAGE_NAMES)[number];
-export const STAGE_NAMES = ["penasaran", "pertama", "goreng", "kemas", "rebus", "senang", ...PHONE_STAGE_NAMES, ...ISLANDIA_STAGE_NAMES, ...BHUTAN_STAGE_NAMES, ...ANTARTIKA_STAGE_NAMES, ...RAPANUI_STAGE_NAMES, ...ATACAMA_STAGE_NAMES, ...BROKI_STAGE_NAMES, ...BAIKAL_STAGE_NAMES, ...GALAPAGOS_STAGE_NAMES] as const;
+/** Adegan khusus seri "Mitos atau Fakta": episode Hutan Aokigahara (src/AokigaharaStages.tsx). */
+export const AOKIGAHARA_STAGE_NAMES = [
+  "akHook", "akKompas", "akUmur", "akSunyi", "akAngker", "akUbasute", "akGua", "akTutup",
+] as const;
+export type AokigaharaStageName = (typeof AOKIGAHARA_STAGE_NAMES)[number];
+export const STAGE_NAMES = ["penasaran", "pertama", "goreng", "kemas", "rebus", "senang", ...PHONE_STAGE_NAMES, ...ISLANDIA_STAGE_NAMES, ...BHUTAN_STAGE_NAMES, ...ANTARTIKA_STAGE_NAMES, ...RAPANUI_STAGE_NAMES, ...ATACAMA_STAGE_NAMES, ...BROKI_STAGE_NAMES, ...BAIKAL_STAGE_NAMES, ...GALAPAGOS_STAGE_NAMES, ...AOKIGAHARA_STAGE_NAMES] as const;
 export type StageName = (typeof STAGE_NAMES)[number];
 
 export type ArtName = (typeof ART_NAMES)[number];

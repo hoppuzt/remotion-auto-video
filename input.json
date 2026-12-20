@@ -14,151 +14,151 @@
   },
   "defaultSfx": "none",
   "theme": {
-    "background": "#F3E9D2",
-    "primary": "#0F5C7A",
-    "accent": "#FF5A1F",
-    "text": "#1D2B3A",
+    "background": "#0B1F1E",
+    "primary": "#2F6B45",
+    "accent": "#FFB547",
+    "text": "#EADFC4",
     "font": "Poppins"
   },
   "scenes": [
     {
       "type": "stage",
-      "stage": "glHook",
+      "stage": "akHook",
       "labels": [
         "Mitos atau Fakta?",
-        "KEPULAUAN GALAPAGOS"
+        "HUTAN AOKIGAHARA"
       ],
-      "kicker": "Kepulauan Galapagos",
+      "kicker": "Hutan Aokigahara",
       "highlight": [
         "Piko",
         "enam",
         "mitos",
         "fakta"
       ],
-      "narration": "Kepulauan Galapagos, pulau tempat Darwin katanya menemukan teori evolusi. Aku Piko, si pin peta, dan aku cek enam klaim soal tempat ini. Mitos, atau sebagian benar, atau fakta? Gas!",
+      "narration": "Hutan Aokigahara di kaki Gunung Fuji, Jepang, hutan yang terkenal serem banget. Aku Piko, si pin peta, dan aku cek enam klaim soal hutan ini. Mitos, atau sebagian benar, atau fakta? Gas!",
       "delivery": "cepat dan energik",
       "durationInSeconds": 11
     },
     {
       "type": "stage",
-      "stage": "glDarwin",
+      "stage": "akKompas",
       "labels": [
-        "Darwin temukan evolusi lewat burung finch?",
-        "MITOS"
+        "Kompas selalu error?",
+        "SEBAGIAN BENAR"
       ],
       "kicker": "Klaim 1",
       "highlight": [
-        "delapan belas tiga puluh lima",
-        "dicampur",
-        "bertahun-tahun",
+        "batu lava",
+        "setinggi dada",
+        "sebagian benar"
+      ],
+      "narration": "Satu. Kompas selalu error di seluruh hutan Aokigahara. Tebak dulu. Kompas yang ditaruh langsung di batu lava memang bisa melenceng. Tapi kalau dipegang setinggi dada, jalannya normal, dan tentara Jepang latihan navigasi di sana sejak tahun seribu sembilan ratus lima puluh enam. Vonisnya: sebagian benar!",
+      "delivery": "cepat dan energik",
+      "durationInSeconds": 14
+    },
+    {
+      "type": "stage",
+      "stage": "akUmur",
+      "labels": [
+        "Umur hutan ribuan tahun?",
+        "MITOS"
+      ],
+      "kicker": "Klaim 2",
+      "highlight": [
+        "delapan ratus enam puluh empat",
+        "seribu seratus enam puluh",
         "mitos"
       ],
-      "narration": "Satu. Darwin menemukan evolusi di Galapagos, gara-gara burung finch. Tebak dulu. Dia mampir tahun delapan belas tiga puluh lima, tapi burungnya dicampur tanpa label pulau. Teorinya baru matang bertahun-tahun kemudian. Vonisnya: mitos!",
+      "narration": "Dua. Hutan Aokigahara umurnya ribuan tahun. Benar nggak ya? Hutan ini tumbuh di atas lava letusan Gunung Fuji tahun delapan ratus enam puluh empat. Jadi umurnya sekitar seribu seratus enam puluh tahun, bukan ribuan. Vonisnya: mitos!",
       "delivery": "cepat dan energik",
       "durationInSeconds": 13
     },
     {
       "type": "stage",
-      "stage": "glKura",
+      "stage": "akSunyi",
       "labels": [
-        "Kura-kura bisa hidup 100+ tahun?",
-        "FAKTA"
-      ],
-      "kicker": "Klaim 2",
-      "highlight": [
-        "seratus",
-        "Harriet",
-        "fakta"
-      ],
-      "narration": "Dua. Kura-kura raksasa Galapagos bisa hidup lebih dari seratus tahun. Benar nggak ya? Di alam liar mereka bisa lewat seratus tahun. Di penangkaran, si Harriet hidup sekitar seratus tujuh puluh lima tahun. Vonisnya: fakta!",
-      "delivery": "cepat dan energik",
-      "durationInSeconds": 12
-    },
-    {
-      "type": "stage",
-      "stage": "glPenguin",
-      "labels": [
-        "Penguin cuma hidup di tempat dingin?",
+        "Sunyi karena tanpa hewan?",
         "MITOS"
       ],
       "kicker": "Klaim 3",
       "highlight": [
-        "khatulistiwa",
-        "arus laut dingin",
-        "dua ribu",
+        "beruang",
+        "rusa",
+        "monyet",
+        "berpori",
         "mitos"
       ],
-      "narration": "Tiga. Penguin cuma hidup di tempat dingin dekat kutub. Tebak dulu. Galapagos ada tepat di khatulistiwa, tapi arus laut dingin bikin penguin Galapagos bertahan di sini, sekitar dua ribu ekor. Vonisnya: mitos!",
+      "narration": "Tiga. Hutan ini sunyi total karena nggak ada hewan sama sekali. Tebak dulu. Di sana ada beruang hitam Asia, rusa, dan monyet. Sunyinya karena batu lava yang berpori menyerap suara. Vonisnya: mitos!",
       "delivery": "cepat dan energik",
       "durationInSeconds": 12
     },
     {
       "type": "stage",
-      "stage": "glGunung",
+      "stage": "akAngker",
       "labels": [
-        "Gunung api Galapagos sudah mati?",
-        "MITOS"
+        "Angker sejak zaman dulu?",
+        "SEBAGIAN BENAR"
       ],
       "kicker": "Klaim 4",
       "highlight": [
-        "enam gunung",
-        "pulau tertuanya",
-        "mitos"
+        "yurei",
+        "novel",
+        "seram",
+        "sebagian benar"
       ],
-      "narration": "Empat. Gunung api Galapagos sudah lama mati. Benar nggak ya? Sejak tahun seribu sembilan ratus sembilan puluh, enam gunung di sana sudah meletus. Pulau tertuanya pun baru sekitar tiga sampai empat juta tahun. Vonisnya: mitos!",
+      "narration": "Empat. Hutan ini sudah angker sejak zaman dulu. Benar nggak ya? Cerita hantu yurei di sana memang sudah lama. Tapi hutannya jadi makin terkenal seram setelah sebuah novel fiksi tahun seribu sembilan ratus enam puluh. Vonisnya: sebagian benar!",
       "delivery": "cepat dan energik",
       "durationInSeconds": 13
     },
     {
       "type": "stage",
-      "stage": "glPemburu",
+      "stage": "akUbasute",
       "labels": [
-        "Kura-kura hampir punah gara-gara pelaut?",
-        "SEBAGIAN BENAR"
+        "Orang tua dibuang ke hutan?",
+        "MITOS"
       ],
       "kicker": "Klaim 5",
       "highlight": [
-        "dua ratus ribu",
-        "empat spesies",
-        "dua puluh ribuan",
-        "sebagian benar"
+        "ubasute",
+        "Kodansha",
+        "India",
+        "mitos"
       ],
-      "narration": "Lima. Kura-kura raksasa hampir punah karena diburu pelaut. Tebak dulu. Di abad kesembilan belas, sekitar dua ratus ribu diburu buat makanan, dan empat spesies sudah punah. Tapi masih ada dua puluh ribuan di alam liar. Vonisnya: sebagian benar!",
+      "narration": "Lima. Dulu orang tua dibuang ke hutan ini sebagai tradisi. Tebak dulu. Itu legenda yang disebut ubasute. Menurut ensiklopedia Jepang Kodansha, kebiasaan itu nggak pernah umum, dan ceritanya ditelusuri sampai mitologi Buddha dari India. Vonisnya: mitos!",
       "delivery": "cepat dan energik",
       "durationInSeconds": 13
     },
     {
       "type": "stage",
-      "stage": "glIguana",
+      "stage": "akGua",
       "labels": [
-        "Iguana laut berenang cari makan?",
+        "Ada gua es setahun penuh?",
         "FAKTA"
       ],
       "kicker": "Klaim 6",
       "highlight": [
-        "menyelam",
-        "bersin",
-        "nggak ada",
+        "Gua Es",
+        "nggak mencair",
         "fakta"
       ],
-      "narration": "Enam. Iguana laut berenang cari makan di laut, dan cuma ada di Galapagos. Benar nggak ya? Mereka menyelam sampai tiga puluh meter buat makan rumput laut, lalu bersin keluar garamnya. Spesies ini nggak ada di tempat lain. Vonisnya: fakta!",
+      "narration": "Enam. Di kawasan hutan ini ada gua yang esnya beku sepanjang tahun. Benar nggak ya? Namanya Gua Es Narusawa, di dalam gua lava dekat hutan. Esnya nggak mencair walau musim panas. Vonisnya: fakta!",
       "delivery": "cepat dan energik",
-      "durationInSeconds": 13
+      "durationInSeconds": 12
     },
     {
       "type": "stage",
-      "stage": "glTutup",
+      "stage": "akTutup",
       "labels": [
-        "Skor Galapagos",
+        "Skor Aokigahara",
         "Daerah mana berikutnya?"
       ],
       "kicker": "Skor",
       "highlight": [
         "tiga mitos",
-        "satu sebagian benar",
-        "dua fakta"
+        "dua sebagian benar",
+        "satu fakta"
       ],
-      "narration": "Skor akhir: tiga mitos, satu sebagian benar, dua fakta. Daerah mana berikutnya? Tulis di komentar!",
+      "narration": "Skor akhir: tiga mitos, dua sebagian benar, satu fakta. Daerah mana berikutnya? Tulis di komentar!",
       "delivery": "cepat dan energik",
       "durationInSeconds": 8
     }
