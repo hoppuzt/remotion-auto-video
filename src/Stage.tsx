@@ -6,6 +6,7 @@ import { BHUTAN_DESIGN, BHUTAN_LT, BHUTAN_STAGES } from "./BhutanStages";
 import { BAIKAL_DESIGN, BAIKAL_LT, BAIKAL_STAGES, BaikalBackdrop, BaikalFront } from "./BaikalStages";
 import { ATACAMA_DESIGN, ATACAMA_LT, ATACAMA_STAGES, AtacamaBackdrop, AtacamaFront } from "./AtacamaStages";
 import { GALAPAGOS_DESIGN, GALAPAGOS_LT, GALAPAGOS_STAGES, GalapagosBackdrop } from "./GalapagosStages";
+import { AOKIGAHARA_DESIGN, AOKIGAHARA_LT, AOKIGAHARA_STAGES, AokigaharaBackdrop } from "./AokigaharaStages";
 import { RAPANUI_DESIGN, RAPANUI_LT, RAPANUI_STAGES, RapaNuiBackdrop } from "./RapaNuiStages";
 import { ANTARTIKA_DESIGN, ANTARTIKA_LT, ANTARTIKA_STAGES, AntartikaBackdrop } from "./AntartikaStages";
 import { BROKI_DESIGN, BROKI_LT, BrokiStageView } from "./BrokiStages";
@@ -78,6 +79,7 @@ const LT: Record<StageName, number[]> = {
   ...BROKI_LT,
   ...BAIKAL_LT,
   ...GALAPAGOS_LT,
+  ...AOKIGAHARA_LT,
 };
 
 const backOut = (v: number) => {
@@ -622,6 +624,7 @@ const STAGES: Record<StageName, React.FC<Ctx>> = {
   ...(Object.fromEntries(BROKI_STAGE_NAMES.map((n) => [n, () => null])) as unknown as Record<BrokiStageName, React.FC<Ctx>>),
   ...BAIKAL_STAGES,
   ...GALAPAGOS_STAGES,
+  ...AOKIGAHARA_STAGES,
 };
 
 /** Durasi (detik) yang dipakai saat adegan dirancang; waktu animasi diregangkan ke durasi scene sebenarnya. */
@@ -641,6 +644,7 @@ const DESIGN_SECONDS: Record<StageName, number> = {
   ...BROKI_DESIGN,
   ...BAIKAL_DESIGN,
   ...GALAPAGOS_DESIGN,
+  ...AOKIGAHARA_DESIGN,
 };
 
 const speedFor = (stage: StageName, durationInFrames: number, fps: number) =>
@@ -687,6 +691,7 @@ export const StageView: React.FC<{ stage: StageName; labels?: string[]; theme: T
     <>
     {/^an/.test(stage) ? <AntartikaBackdrop stage={stage} /> : null}
     {/^gl[A-Z]/.test(stage) ? <GalapagosBackdrop stage={stage} /> : null}
+    {/^ak[A-Z]/.test(stage) ? <AokigaharaBackdrop stage={stage} /> : null}
     {/^rn/.test(stage) ? <RapaNuiBackdrop stage={stage} /> : null}
     {/^at/.test(stage) ? <AtacamaBackdrop stage={stage} durationInFrames={durationInFrames} /> : null}
     {/^bi[A-Z]/.test(stage) ? <BaikalBackdrop stage={stage} durationInFrames={durationInFrames} /> : null}
@@ -694,7 +699,7 @@ export const StageView: React.FC<{ stage: StageName; labels?: string[]; theme: T
       width={STAGE_W}
       height={STAGE_H}
       viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
-      style={{ position: "absolute", left: 0, top: 170, overflow: /^(hp|is|bt|an|rn|at|bi|gl)/.test(stage) ? "visible" : undefined }}
+      style={{ position: "absolute", left: 0, top: 170, overflow: /^(hp|is|bt|an|rn|at|bi|gl|ak)/.test(stage) ? "visible" : undefined }}
     >
       <Draw t={(frame / fps) * speed} theme={theme} labels={labels} cue={makeCue(captions, speed)} />
     </svg>
