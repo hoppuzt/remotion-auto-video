@@ -192,74 +192,174 @@ const Compass: React.FC<{ x: number; y: number; r: number; ang: number }> = ({ x
   </g>
 );
 
-/** Beruang hitam Asia, menghadap kanan, dengan bercak V putih di dada. Panjang ±100. */
+/** Beruang hitam Asia (referensi ADW): bulu hitam gondrong, telinga besar berjauhan, moncong pucat, bercak V krem di dada, bulan sabit di tenggorokan. Menghadap kanan. */
 const Bear: React.FC<{ x: number; y: number; s: number; t?: number }> = ({ x, y, s, t = 0 }) => {
   const w = Math.sin(t * 3) * 3;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx={0} cy={2} rx={52} ry={6} fill="#000" opacity={0.3} />
-      <rect x={-38} y={-30} width={16} height={30} rx={7} fill="#14161C" />
-      <rect x={22} y={-30} width={16} height={30} rx={7} fill="#14161C" />
-      <rect x={-26 + w} y={-32} width={16} height={32} rx={7} fill="#1D2028" />
-      <rect x={10 - w} y={-32} width={16} height={32} rx={7} fill="#1D2028" />
-      <ellipse cx={-2} cy={-46} rx={46} ry={30} fill="#1A1D24" />
-      <circle cx={46} cy={-56} r={19} fill="#1A1D24" />
-      <circle cx={38} cy={-72} r={7} fill="#1A1D24" /><circle cx={54} cy={-72} r={7} fill="#1A1D24" />
-      <ellipse cx={58} cy={-50} rx={12} ry={9} fill="#C9A66B" />
-      <ellipse cx={64} cy={-54} rx={4} ry={3} fill="#0B0B0F" />
-      <circle cx={46} cy={-62} r={2.6} fill="#FFFFFF" /><circle cx={46.6} cy={-62} r={1.3} fill="#000" />
-      <path d="M34,-48 L44,-30 L54,-48 Q44,-42 34,-48Z" fill="#F4F0E6" />
+      <ellipse cx={0} cy={2} rx={56} ry={6} fill="#000" opacity={0.3} />
+      <rect x={-40} y={-32} width={18} height={32} rx={8} fill="#0F1116" />
+      <rect x={24} y={-32} width={18} height={32} rx={8} fill="#0F1116" />
+      <rect x={-26 + w} y={-34} width={18} height={34} rx={8} fill="#1A1D24" />
+      <rect x={12 - w} y={-34} width={18} height={34} rx={8} fill="#1A1D24" />
+      <path d="M-52,-34 C-56,-68 -20,-84 14,-80 C40,-78 56,-62 54,-38 C46,-24 -40,-22 -52,-34 Z" fill="#15181F" />
+      <path d="M-44,-62 l-4,-6 M-30,-72 l-3,-7 M-14,-76 l-2,-7 M2,-78 l0,-7 M18,-76 l2,-6" stroke="#262A33" strokeWidth={3} strokeLinecap="round" />
+      <circle cx={34} cy={-82} r={12} fill="#15181F" /><circle cx={34} cy={-82} r={6} fill="#3A2F2C" />
+      <circle cx={68} cy={-82} r={12} fill="#15181F" /><circle cx={68} cy={-82} r={6} fill="#3A2F2C" />
+      <circle cx={52} cy={-62} r={22} fill="#15181F" />
+      <ellipse cx={66} cy={-54} rx={15} ry={11} fill="#CDB892" />
+      <ellipse cx={74} cy={-58} rx={5} ry={3.6} fill="#0B0B0F" />
+      <path d="M64,-46 q6,4 12,0" stroke="#3A2F2C" strokeWidth={1.8} fill="none" strokeLinecap="round" />
+      <circle cx={61} cy={-48} r={3} fill="#F4F0E6" />
+      <circle cx={52} cy={-68} r={2.8} fill="#FFFFFF" /><circle cx={52.8} cy={-68} r={1.5} fill="#000" />
+      <path d="M38,-44 Q50,-38 62,-44 L58,-40 Q50,-34 42,-40 Z" fill="#F0E6D2" />
+      <path d="M40,-40 L52,-10 L64,-40 L58,-42 L52,-26 L46,-42 Z" fill="#F0E6D2" />
     </g>
   );
 };
 
-/** Rusa sika dengan tanduk bercabang, menghadap kanan. */
+/** Rusa sika (referensi ADW): cokelat kastanye, bintik putih berbaris di punggung, garis gelap di tengah punggung, bercak putih di pantat, tanduk ramping tegak miring ke belakang. Menghadap kanan. */
 const Deer: React.FC<{ x: number; y: number; s: number; t?: number }> = ({ x, y, s, t = 0 }) => {
   const b = Math.sin(t * 2.4) * 2;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx={0} cy={2} rx={40} ry={5} fill="#000" opacity={0.3} />
-      <path d="M-28,-36 V0 M-14,-36 V0 M16,-36 V0 M30,-36 V0" stroke="#7A5736" strokeWidth={7} strokeLinecap="round" />
-      <ellipse cx={0} cy={-48} rx={40} ry={19} fill="#9A6D44" />
-      <circle cx={-6} cy={-50} r={3} fill="#F4EBD8" /><circle cx={8} cy={-46} r={3} fill="#F4EBD8" /><circle cx={-18} cy={-44} r={3} fill="#F4EBD8" />
-      <path d="M32,-56 L46,-86" stroke="#9A6D44" strokeWidth={13} strokeLinecap="round" />
-      <ellipse cx={52 + b} cy={-90} rx={14} ry={10} fill="#9A6D44" transform={`rotate(-20 ${52 + b} -90)`} />
-      <circle cx={56 + b} cy={-93} r={2.4} fill="#000" />
-      <path d={`M46,-98 L42,-124 M42,-114 L34,-120 M42,-124 L50,-132 M52,-98 L60,-124 M60,-116 L68,-120 M60,-124 L56,-134`} stroke="#E8D9B4" strokeWidth={3.4} strokeLinecap="round" fill="none" transform={`translate(${b} 0)`} />
+      <ellipse cx={0} cy={2} rx={44} ry={5} fill="#000" opacity={0.3} />
+      <path d="M-30,-40 V-4 M-16,-40 V-4 M18,-40 V-4 M32,-40 V-4" stroke="#7C4A28" strokeWidth={6} strokeLinecap="round" />
+      <path d="M-30,-6 v6 M-16,-6 v6 M18,-6 v6 M32,-6 v6" stroke="#1D1410" strokeWidth={6} strokeLinecap="round" />
+      <path d="M-44,-52 C-44,-72 -10,-78 18,-76 C40,-74 46,-56 38,-44 C20,-34 -34,-34 -44,-52 Z" fill="#A8683A" />
+      <path d="M-40,-44 C-20,-34 20,-34 38,-44 C34,-38 20,-32 -4,-32 C-24,-32 -36,-38 -40,-44Z" fill="#D9B98A" />
+      <path d="M-40,-66 Q0,-80 34,-70" stroke="#4B2A16" strokeWidth={3} fill="none" strokeLinecap="round" />
+      {[[-30, -62], [-18, -68], [-6, -70], [6, -70], [18, -68], [-26, -52], [-12, -56], [2, -58], [14, -56], [26, -54]].map(([px, py], i) => <circle key={i} cx={px} cy={py} r={2.4} fill="#F6EEDA" />)}
+      <path d="M-44,-60 Q-52,-56 -48,-46 Q-40,-46 -40,-54 Z" fill="#F6EEDA" />
+      <path d="M32,-62 L48,-92" stroke="#A8683A" strokeWidth={14} strokeLinecap="round" />
+      <ellipse cx={56 + b} cy={-96} rx={15} ry={9} fill="#A8683A" transform={`rotate(-24 ${56 + b} -96)`} />
+      <path d={`M${49 + b},-104 l-6,-8 l9,3 Z`} fill="#A8683A" />
+      <circle cx={61 + b} cy={-99} r={2.4} fill="#000" /><circle cx={69 + b} cy={-92} r={2.6} fill="#1D1410" />
+      <g transform={`translate(${b} 0)`} stroke="#E8D9B4" strokeWidth={3.2} strokeLinecap="round" fill="none">
+        <path d="M50,-104 L40,-144 M46,-122 L56,-134 M41,-140 L31,-152 M41,-140 L48,-152" />
+        <path d="M56,-102 L52,-134 M54,-118 L62,-128" opacity={0.7} />
+      </g>
     </g>
   );
 };
 
-/** Monyet macaca Jepang duduk, wajah merah muda. */
+/** Monyet macaca Jepang (referensi Primate Info Net): bulu abu-cokelat, wajah dan pantat merah muda, ekor pendek. */
 const Macaque: React.FC<{ x: number; y: number; s: number; t?: number }> = ({ x, y, s, t = 0 }) => {
   const b = Math.sin(t * 3.4) * 1.5;
   return (
     <g transform={`translate(${x} ${y + b}) scale(${s})`}>
-      <ellipse cx={0} cy={2} rx={26} ry={4} fill="#000" opacity={0.3} />
-      <path d="M-18,0 C-26,-24 -22,-46 0,-52 C22,-46 26,-24 18,0 Z" fill="#9C9486" />
-      <path d="M-4,-52 Q-34,-40 -30,-8 q-6,6 -14,2" stroke="#9C9486" strokeWidth={6} fill="none" strokeLinecap="round" />
-      <circle cx={0} cy={-64} r={17} fill="#9C9486" />
-      <ellipse cx={0} cy={-62} rx={11} ry={10} fill="#E58C84" />
-      <circle cx={-4} cy={-66} r={2} fill="#000" /><circle cx={5} cy={-66} r={2} fill="#000" />
-      <path d="M-4,-57 q4,3 8,0" stroke="#7A2230" strokeWidth={1.6} fill="none" />
-      <circle cx={-18} cy={-64} r={5} fill="#E58C84" /><circle cx={18} cy={-64} r={5} fill="#E58C84" />
+      <ellipse cx={0} cy={2} rx={28} ry={4} fill="#000" opacity={0.3} />
+      <path d="M-20,0 C-30,-24 -24,-48 0,-54 C24,-48 30,-24 20,0 Z" fill="#8E8878" />
+      <path d="M-18,-6 q-6,6 -14,2" stroke="#8E8878" strokeWidth={5} fill="none" strokeLinecap="round" />
+      <ellipse cx={0} cy={-26} rx={11} ry={16} fill="#A39D8C" />
+      <path d="M-18,-44 Q-34,-36 -30,-12 M18,-44 Q34,-34 30,-12" stroke="#8E8878" strokeWidth={7} fill="none" strokeLinecap="round" />
+      <circle cx={-30} cy={-10} r={5} fill="#E58C84" /><circle cx={30} cy={-10} r={5} fill="#E58C84" />
+      <circle cx={0} cy={-66} r={18} fill="#8E8878" />
+      <path d="M-14,-78 Q0,-88 14,-78 Q0,-72 -14,-78Z" fill="#6F6A5D" />
+      <ellipse cx={0} cy={-62} rx={12} ry={11} fill="#E58C84" />
+      <circle cx={-4.5} cy={-66} r={2.2} fill="#000" /><circle cx={5} cy={-66} r={2.2} fill="#000" />
+      <ellipse cx={0} cy={-60} rx={3} ry={2} fill="#B8625B" />
+      <path d="M-4,-55 q4,3 8,0" stroke="#7A2230" strokeWidth={1.6} fill="none" />
+      <circle cx={-19} cy={-66} r={5} fill="#E58C84" /><circle cx={19} cy={-66} r={5} fill="#E58C84" />
     </g>
   );
 };
 
-/** Yurei: hantu putih bergaun, ikat segitiga di dahi, rambut panjang. */
+/** Hitodama: bola api hantu biru-hijau melayang. */
+const Hitodama: React.FC<{ x: number; y: number; s: number; t: number; c?: string }> = ({ x, y, s, t, c = "#7FE0D2" }) => {
+  const f = Math.sin(t * 5 + x) * 3;
+  return (
+    <g transform={`translate(${x} ${y + Math.sin(t * 2 + x) * 6}) scale(${s})`}>
+      <ellipse cx={0} cy={0} rx={22} ry={22} fill={c} opacity={0.22} filter="url(#ak-glow)" />
+      <path d={`M0,-22 C${14 + f},-6 16,6 0,14 C-16,6 -14,-6 0,-22 Z`} fill={c} opacity={0.95} />
+      <path d={`M0,-8 C6,-2 6,4 0,8 C-6,4 -6,-2 0,-8 Z`} fill="#F2FFFB" />
+      <path d={`M0,14 Q${-10 - f},26 ${-16},40`} stroke={c} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.7} />
+    </g>
+  );
+};
+
+/** Yurei (referensi yurei-zu, Maruyama Okyo): kimono putih ala kain kafan, rambut hitam panjang kusut, ikat segitiga di dahi, lengan terulur tangan menggantung, tanpa badan bawah (memudar). */
 const Yurei: React.FC<{ x: number; y: number; s: number; t: number; op?: number }> = ({ x, y, s, t, op = 1 }) => (
-  <g transform={`translate(${x} ${y + Math.sin(t * 2) * 4}) scale(${s})`} opacity={op}>
-    <path d="M-30,-80 C-40,-30 -40,10 -34,40 Q-22,30 -14,44 Q-4,32 6,46 Q16,32 26,42 Q38,20 30,-80 Z" fill="#E8EEF5" stroke="#9FB3C8" strokeWidth={2} />
-    <path d="M-26,-130 C-44,-110 -36,-60 -28,-30 L-22,-98 Z M26,-130 C44,-110 36,-60 28,-30 L22,-98 Z" fill="#12151C" />
-    <ellipse cx={0} cy={-104} rx={26} ry={30} fill="#F4F7FA" />
-    <path d="M-24,-126 Q0,-150 24,-126 Q0,-120 -24,-126Z" fill="#12151C" />
-    <path d="M-8,-124 L0,-114 L8,-124 Z" fill="#F4F7FA" stroke="#9FB3C8" strokeWidth={1.4} />
-    <ellipse cx={-9} cy={-98} rx={4} ry={6} fill="#12151C" /><ellipse cx={9} cy={-98} rx={4} ry={6} fill="#12151C" />
-    <path d="M-5,-84 q5,5 10,0" stroke="#12151C" strokeWidth={2.2} fill="none" />
-    <path d="M-30,-60 L-46,-34 M30,-60 L46,-34" stroke="#E8EEF5" strokeWidth={9} strokeLinecap="round" />
+  <g transform={`translate(${x} ${y + Math.sin(t * 2) * 5}) scale(${s})`} opacity={op}>
+    <defs>
+      <linearGradient id="ak-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#EEF3F8" stopOpacity="1" />
+        <stop offset="0.6" stopColor="#EEF3F8" stopOpacity="0.85" />
+        <stop offset="1" stopColor="#EEF3F8" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    <path d="M-38,-132 C-60,-104 -54,-40 -40,10 L-24,-60 Z M38,-132 C60,-104 54,-40 40,10 L24,-60 Z" fill="#0E1118" />
+    <path d="M-28,-92 C-40,-60 -34,-10 -30,40 Q-12,60 0,70 Q12,60 30,40 C34,-10 40,-60 28,-92 Z" fill="url(#ak-fade)" />
+    <path d="M-28,-82 L-62,-52 Q-70,-44 -64,-38 L-30,-60 Z M28,-82 L62,-52 Q70,-44 64,-38 L30,-60 Z" fill="#EEF3F8" opacity={0.95} />
+    <path d="M-62,-40 q-4,10 -2,18 M-58,-38 q-2,10 0,16 M-54,-40 q2,8 4,14 M62,-40 q4,10 2,18 M58,-38 q2,10 0,16 M54,-40 q-2,8 -4,14" stroke="#EEF3F8" strokeWidth={3} strokeLinecap="round" fill="none" />
+    <path d="M-12,-92 L0,-62 L12,-92" fill="none" stroke="#B8C6D6" strokeWidth={2.4} />
+    <path d="M-4,-62 V20 M-18,-50 L-14,10 M18,-50 L14,10" stroke="#C9D6E4" strokeWidth={2} opacity={0.6} />
+    <ellipse cx={0} cy={-112} rx={25} ry={30} fill="#F4F7FA" />
+    <path d="M-27,-122 Q-20,-146 0,-146 Q20,-146 27,-122 Q12,-132 0,-128 Q-12,-132 -27,-122 Z" fill="#0E1118" />
+    <path d="M-12,-134 L0,-120 L12,-134 Z" fill="#F4F7FA" stroke="#B8C6D6" strokeWidth={1.6} />
+    <ellipse cx={-9} cy={-110} rx={4} ry={7} fill="#0E1118" /><ellipse cx={9} cy={-110} rx={4} ry={7} fill="#0E1118" />
+    <path d="M-5,-92 q5,3 10,0" stroke="#0E1118" strokeWidth={2.2} fill="none" />
   </g>
 );
+
+/** Pendaki berhelm kuning (skala ±1,7 m = ±78 satuan). crouch = merangkak/membungkuk untuk bagian gua yang rendah. */
+const Hiker: React.FC<{ x: number; y: number; s: number; crouch?: boolean; t?: number }> = ({ x, y, s, crouch, t = 0 }) => {
+  const w = Math.sin(t * 4) * 3;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {crouch ? (
+        <g>
+          <path d={`M-30,0 L-14,-14 M-16,0 L2,-12`} stroke="#27384D" strokeWidth={9} strokeLinecap="round" />
+          <path d="M-34,-12 C-30,-34 4,-38 14,-22 L10,-8 L-30,-6 Z" fill="#3B6EA8" stroke={INKD} strokeWidth={2} />
+          <circle cx={22} cy={-26} r={11} fill="#E0AE86" stroke={INKD} strokeWidth={2} />
+          <path d="M10,-30 Q22,-46 34,-30 Z" fill="#F2B544" stroke={INKD} strokeWidth={2} />
+          <path d="M18,-10 L32,0" stroke="#3B6EA8" strokeWidth={7} strokeLinecap="round" />
+        </g>
+      ) : (
+        <g>
+          <path d={`M-6,-34 L${-8 + w},0 M6,-34 L${8 - w},0`} stroke="#27384D" strokeWidth={9} strokeLinecap="round" />
+          <path d="M-14,-34 C-16,-62 16,-62 14,-34 Z" fill="#3B6EA8" stroke={INKD} strokeWidth={2} />
+          <path d="M-12,-52 L-20,-38 M12,-52 L20,-40" stroke="#3B6EA8" strokeWidth={6} strokeLinecap="round" />
+          <circle cx={0} cy={-70} r={10} fill="#E0AE86" stroke={INKD} strokeWidth={2} />
+          <path d="M-12,-72 Q0,-90 12,-72 Z" fill="#F2B544" stroke={INKD} strokeWidth={2} />
+          <circle cx={9} cy={-74} r={2.4} fill="#FFF8D0" />
+        </g>
+      )}
+    </g>
+  );
+};
+
+/** Lantai hutan Aokigahara (referensi foto NatGeo): batu lava gelap, lumut tebal hijau, akar menjalar di atas batu, sulur anggur liar. */
+const Ground: React.FC<{ x: number; y: number; w: number; seed?: number }> = ({ x, y, w, seed = 0 }) => {
+  const n = Math.max(3, Math.round(w / 70));
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {Array.from({ length: n }, (_, i) => {
+        const cx = (i + 0.5) * (w / n);
+        const r = 30 + ((i * 7 + seed * 5) % 5) * 6;
+        const hgt = 16 + ((i * 3 + seed) % 4) * 6;
+        return (
+          <g key={i}>
+            <path d={`M${cx - r},0 C${cx - r * 0.8},${-hgt} ${cx + r * 0.6},${-hgt - 4} ${cx + r},0 Z`} fill={ROCK} />
+            <path d={`M${cx - r * 0.9},${-hgt * 0.3} C${cx - r * 0.6},${-hgt - 3} ${cx + r * 0.4},${-hgt - 6} ${cx + r * 0.9},${-hgt * 0.35} C${cx + r * 0.3},${-hgt * 0.6} ${cx - r * 0.4},${-hgt * 0.7} ${cx - r * 0.9},${-hgt * 0.3} Z`} fill={MOSS_L} opacity={0.9} />
+            <path d={`M${cx - r * 0.2},${-hgt - 2} q${-r * 0.5},${hgt * 0.4} ${-r * 0.7},${hgt} M${cx + r * 0.1},${-hgt - 4} q${r * 0.3},${hgt * 0.5} ${r * 0.8},${hgt}`} stroke="#5A3F26" strokeWidth={4.5} fill="none" strokeLinecap="round" />
+          </g>
+        );
+      })}
+      <rect x={0} y={-2} width={w} height={14} fill={NIGHT} />
+    </g>
+  );
+};
+
+const Vines: React.FC<{ x: number; y: number; len: number; t: number; seed?: number }> = ({ x, y, len, t, seed = 0 }) => {
+  const sw = Math.sin(t * 1.2 + seed) * 6;
+  return (
+    <g>
+      <path d={`M${x},${y} q${14 + sw},${len * 0.4} ${-6 + sw},${len * 0.7} q${-10 + sw},${len * 0.2} ${4 + sw},${len * 0.3}`} stroke="#3C6A3A" strokeWidth={3.5} fill="none" strokeLinecap="round" />
+      {[0.25, 0.5, 0.75].map((u, i) => <ellipse key={i} cx={x + (i % 2 ? 10 : -8) + sw * u} cy={y + len * u} rx={6} ry={4} fill="#5E9B5E" transform={`rotate(${i % 2 ? 30 : -30} ${x + sw * u} ${y + len * u})`} />)}
+    </g>
+  );
+};
 
 const Lantern: React.FC<{ x: number; y: number; s: number; t: number }> = ({ x, y, s, t }) => {
   const f = 0.85 + Math.sin(t * 9) * 0.08;
@@ -316,7 +416,9 @@ const Hook: React.FC<Ctx> = (ctx) => {
       {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
         <Conifer key={i} x={30 + i * 62} y={760 + (i % 2) * 12} s={0.95 + (i % 3) * 0.15} c={i % 2 ? "#1B4A31" : "#14392A"} sway={Math.sin(t * 1.4 + i * 2) * 1.6} />
       ))}
+      <Ground x={0} y={806} w={540} seed={1} />
       <Fog y={690} t={t} o={0.22} />
+      {[[24, 88, 150], [498, 88, 190], [150, 88, 90], [392, 88, 110]].map(([vx, vy, vl], i) => <Vines key={i} x={vx} y={vy} len={vl} t={t} seed={i} />)}
       <g opacity={chip} transform={`translate(0 ${(1 - chip) * 10})`}>
         <rect x={110} y={590} width={320} height={40} rx={20} fill={BONE} stroke={INKD} strokeWidth={4} />
         <Tx x={270} y={617} size={19} fill={INKD}>±35 km² di kaki Gunung Fuji</Tx>
@@ -352,11 +454,8 @@ const Kompas: React.FC<Ctx> = (ctx) => {
       </g>
       {/* kanan: dipegang setinggi dada */}
       <g>
-        <circle cx={392} cy={324} r={26} fill="#E0AE86" stroke={INKD} strokeWidth={4} />
-        <path d="M362,350 Q392,340 422,350 L430,520 H354 Z" fill={MOSS} stroke={INKD} strokeWidth={4} strokeLinejoin="round" />
-        <path d="M354,520 V600 M430,520 V600" stroke={INKD} strokeWidth={14} strokeLinecap="round" />
-        <path d="M364,372 Q344,410 366,436" stroke="#E0AE86" strokeWidth={12} strokeLinecap="round" fill="none" />
-        <Compass x={392} y={448} r={44} ang={needleR} />
+        <Hiker x={392} y={600} s={2.5} t={t} />
+        <Compass x={392} y={468} r={40} ang={needleR} />
         <g opacity={seg(t, tH, tH + 0.4)}>
           <rect x={290} y={656} width={224} height={36} rx={18} fill={TEAL} stroke={INKD} strokeWidth={4} />
           <Tx x={402} y={681} size={17} fill="#FFFFFF">setinggi dada: normal</Tx>
@@ -432,7 +531,7 @@ const Sunyi: React.FC<Ctx> = (ctx) => {
     <M>
       <Head t={t} y={122} a="Hutan Aokigahara sunyi" b="KARENA TANPA HEWAN?" sb={34} />
       {[0, 1, 2, 3, 4, 5].map((i) => <Conifer key={i} x={30 + i * 100} y={470} s={1.1 + (i % 3) * 0.2} c={i % 2 ? "#1B4A31" : "#14392A"} sway={Math.sin(t * 1.3 + i) * 1.2} />)}
-      <rect x={0} y={466} width={540} height={4} fill={ROCK_L} />
+      <Ground x={0} y={474} w={540} seed={3} />
       <g opacity={clamp01(pop(t, tD) * 1.5)} transform={`translate(0 ${(1 - pop(t, tD)) * 20})`}><Deer x={140} y={466} s={1.1} t={t} /></g>
       <g opacity={clamp01(pop(t, tB) * 1.5)} transform={`translate(0 ${(1 - pop(t, tB)) * 20})`}><Bear x={300} y={466} s={1.2} t={t} /></g>
       <g opacity={clamp01(pop(t, tM) * 1.5)} transform={`translate(0 ${(1 - pop(t, tM)) * 20})`}><Macaque x={450} y={466} s={1.3} t={t} /></g>
@@ -471,7 +570,9 @@ const Angker: React.FC<Ctx> = (ctx) => {
       <Stars t={t} />
       <g opacity={y}>
         <circle cx={150} cy={340} r={110} fill="#6E8DB8" opacity={0.18} />
-        <Yurei x={150} y={430} s={1.3} t={t} />
+        <Yurei x={150} y={440} s={1.25} t={t} />
+        <Hitodama x={46} y={330} s={0.8} t={t} />
+        <Hitodama x={252} y={372} s={0.65} t={t} c="#9FE8B4" />
         <rect x={24} y={510} width={252} height={34} rx={17} fill={BONE} stroke={INKD} strokeWidth={4} />
         <Tx x={150} y={532} size={14} fill={INKD}>cerita hantu yurei: sudah lama</Tx>
       </g>
@@ -556,16 +657,31 @@ const Gua: React.FC<Ctx> = (ctx) => {
       <rect x={0} y={328} width={540} height={20} fill="#2B2A30" />
       <rect x={0} y={348} width={540} height={460} fill="#1E1D24" />
       {[[40, 400], [120, 560], [400, 430], [470, 600], [320, 700], [60, 700]].map(([cx, cy], i) => <ellipse key={i} cx={cx} cy={cy} rx={26} ry={12} fill="#2B2A32" />)}
-      {/* gua */}
-      <g opacity={cv} transform="translate(0 63) scale(1 0.85)">
-        <path d="M50,720 C50,520 130,420 270,420 C410,420 490,520 490,720 Z" fill="#07090F" stroke={ICE} strokeWidth={4} />
-        {[[100, 590, 40], [160, 500, 54], [230, 450, 44], [310, 448, 56], [390, 490, 40], [440, 570, 38]].map(([sx, sy, h], i) => (
-          <path key={i} d={`M${sx - 14},${sy} L${sx},${sy + h} L${sx + 14},${sy} Z`} fill={ICE} stroke="#FFFFFF" strokeWidth={2} />
+      {/* gua es: lorong lava, bagian tinggi (tiang es ±3 m) lalu bagian rendah (langit-langit ±90 cm); 1 m ≈ 46 satuan */}
+      <g opacity={cv}>
+        <path d="M138,348 H164 L196,580 H108 Z" fill={LANT_L} opacity={0.16} />
+        <path d="M24,580 L24,462 Q70,434 130,444 T250,440 L304,472 L332,542 L400,548 T516,542 L516,580 Z" fill="#0A1630" stroke={ICE} strokeWidth={3} strokeLinejoin="round" />
+        <path d="M24,580 L24,462 Q70,434 130,444 T250,440 L304,472 L332,542 L400,548 T516,542 L516,580 Z" fill="#3C7BFF" opacity={0.16} />
+        {[[70, 46, 22], [132, 62, 28], [196, 52, 22], [276, 34, 18]].map(([sx, h, w], i) => (
+          <path key={"c" + i} d={`M${sx - w / 2},${446 + (i % 2) * 2} L${sx},${446 + h} L${sx + w / 2},${446 + (i % 2) * 2} Z`} fill={ICE} stroke="#FFFFFF" strokeWidth={1.6} />
         ))}
-        {[[130, 720, 50], [220, 720, 70], [300, 720, 60], [380, 720, 76], [440, 720, 46]].map(([sx, sy, h], i) => (
-          <path key={i} d={`M${sx - 16},${sy} L${sx},${sy - h} L${sx + 16},${sy} Z`} fill="#A8DBF5" stroke="#FFFFFF" strokeWidth={2} />
+        {[[96, 70, 24], [228, 76, 26]].map(([sx, h, w], i) => (
+          <path key={"s" + i} d={`M${sx - w / 2},580 L${sx - 3},${580 - h} L${sx + 3},${580 - h} L${sx + w / 2},580 Z`} fill="#A8DBF5" stroke="#FFFFFF" strokeWidth={1.6} />
         ))}
-        {Array.from({ length: 9 }, (_, i) => <circle key={i} cx={90 + i * 44} cy={500 + ((i * 53) % 150)} r={1.8 + ((i + Math.floor(sp)) % 3)} fill="#FFFFFF" opacity={0.4 + 0.5 * Math.abs(Math.sin(t * 3 + i))} />)}
+        <path d="M166,456 L162,580 H182 L178,456 Z" fill="#CDEBFB" stroke="#FFFFFF" strokeWidth={2} />
+        <path d="M168,470 V570" stroke="#FFFFFF" strokeWidth={2} opacity={0.6} />
+        {[[352, 548, 12], [392, 549, 14], [450, 546, 12]].map(([sx, sy, h], i) => <path key={"m" + i} d={`M${sx - 5},${sy} L${sx},${sy + h} L${sx + 5},${sy} Z`} fill={ICE} />)}
+        {Array.from({ length: 8 }, (_, i) => <circle key={i} cx={60 + i * 56} cy={470 + ((i * 37) % 100)} r={1.6 + ((i + Math.floor(sp)) % 3) * 0.6} fill="#FFFFFF" opacity={0.35 + 0.5 * Math.abs(Math.sin(t * 3 + i))} />)}
+        <Hiker x={56} y={580} s={1} t={t} />
+        <Hiker x={430} y={580} s={1} crouch />
+        {/* penanda ukuran */}
+        <path d="M292,446 V580 M286,446 h12 M286,580 h12" stroke={YEL} strokeWidth={2.5} fill="none" />
+        <Tx x={298} y={512} size={13} fill={YEL} anchor="start">±3 m</Tx>
+        <path d="M486,548 V580 M480,548 h12 M480,580 h12" stroke={YEL} strokeWidth={2.5} fill="none" />
+        <Tx x={500} y={534} size={12} fill={YEL} anchor="end">±90 cm</Tx>
+      </g>
+      <g opacity={seg(t, tC + 0.6, tC + 1.1)}>
+        <Chip x={60} y={604} w={420} h={32} size={15} k={1} fill={ICE}>lorong lava: dingin 0-3°C, tiang es sampai 3 m</Chip>
       </g>
       <g opacity={seg(t, tC, tC + 0.4)}>
         <rect x={110} y={360} width={320} height={44} rx={22} fill={BONE} stroke={INKD} strokeWidth={4} />
