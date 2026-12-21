@@ -317,12 +317,15 @@ const Hiker: React.FC<{ x: number; y: number; s: number; crouch?: boolean; t?: n
         </g>
       ) : (
         <g>
-          <path d={`M-6,-34 L${-8 + w},0 M6,-34 L${8 - w},0`} stroke="#27384D" strokeWidth={9} strokeLinecap="round" />
-          <path d="M-14,-34 C-16,-62 16,-62 14,-34 Z" fill="#3B6EA8" stroke={INKD} strokeWidth={2} />
-          <path d="M-12,-52 L-20,-38 M12,-52 L20,-40" stroke="#3B6EA8" strokeWidth={6} strokeLinecap="round" />
-          <circle cx={0} cy={-70} r={10} fill="#E0AE86" stroke={INKD} strokeWidth={2} />
-          <path d="M-12,-72 Q0,-90 12,-72 Z" fill="#F2B544" stroke={INKD} strokeWidth={2} />
-          <circle cx={9} cy={-74} r={2.4} fill="#FFF8D0" />
+          <path d={`M-7,-36 L${-9 + w},0 M7,-36 L${9 - w},0`} stroke="#27384D" strokeWidth={10} strokeLinecap="round" />
+          <path d={`M-12,2 h-6 M${12 - w},2 h6`} stroke={INKD} strokeWidth={5} strokeLinecap="round" />
+          <rect x={-18} y={-62} width={11} height={28} rx={5} fill="#7A4A2B" stroke={INKD} strokeWidth={1.5} />
+          <path d="M-14,-34 C-20,-66 20,-66 14,-34 Z" fill="#3B6EA8" stroke={INKD} strokeWidth={2} />
+          <path d="M-13,-58 L-9,-44 L5,-44 M13,-58 L9,-46 L-1,-46" stroke="#3B6EA8" strokeWidth={7} strokeLinecap="round" fill="none" />
+          <circle cx={-2} cy={-45} r={3.6} fill="#E0AE86" /><circle cx={2} cy={-45} r={3.6} fill="#E0AE86" />
+          <circle cx={0} cy={-72} r={10} fill="#E0AE86" stroke={INKD} strokeWidth={2} />
+          <path d="M-12,-74 Q0,-92 12,-74 Z" fill="#F2B544" stroke={INKD} strokeWidth={2} />
+          <circle cx={4} cy={-72} r={1.6} fill={INKD} /><circle cx={-4} cy={-72} r={1.6} fill={INKD} />
         </g>
       )}
     </g>
@@ -454,8 +457,8 @@ const Kompas: React.FC<Ctx> = (ctx) => {
       </g>
       {/* kanan: dipegang setinggi dada */}
       <g>
-        <Hiker x={392} y={600} s={2.5} t={t} />
-        <Compass x={392} y={468} r={40} ang={needleR} />
+        <Hiker x={392} y={640} s={2.1} t={t} />
+        <Compass x={392} y={640 - 45 * 2.1} r={26} ang={needleR} />
         <g opacity={seg(t, tH, tH + 0.4)}>
           <rect x={290} y={656} width={224} height={36} rx={18} fill={TEAL} stroke={INKD} strokeWidth={4} />
           <Tx x={402} y={681} size={17} fill="#FFFFFF">setinggi dada: normal</Tx>
@@ -484,25 +487,35 @@ const Umur: React.FC<Ctx> = (ctx) => {
         <path d="M270,252 C255,272 246,320 214,384 H326 C294,320 285,272 270,252 Z" fill={BLOOD} opacity={0.85} />
         <path d="M270,252 C264,280 260,330 244,384 H296 C280,330 276,280 270,252 Z" fill={LANT} opacity={0.9} />
       </g>
-      {cards.map(([yr, lab], i) => {
-        const k = seg(t, t864 + i * 0.6, t864 + i * 0.6 + 0.5);
-        const x = 18 + i * 102;
-        return (
-          <g key={i} opacity={k} transform={`translate(0 ${(1 - k) * 16})`}>
-            <rect x={x} y={400} width={96} height={170} rx={16} fill={i === 0 ? "#3B1D1A" : NIGHT2} stroke={BONE} strokeWidth={3} />
-            <clipPath id={`ak-c${i}`}><rect x={x} y={400} width={96} height={170} rx={16} /></clipPath>
-            <g clipPath={`url(#ak-c${i})`}>
-              <rect x={x} y={500} width={96} height={70} fill={i === 0 ? BLOOD : ROCK} />
-              {i === 0 && <path d={`M${x},520 q24,-12 48,0 t48,0`} stroke={LANT} strokeWidth={6} fill="none" />}
-              {i === 2 && [0, 1, 2, 3].map((j) => <circle key={j} cx={x + 20 + j * 20} cy={502} r={7} fill={MOSS_L} />)}
-              {i === 3 && [0, 1, 2].map((j) => <Conifer key={j} x={x + 22 + j * 26} y={502} s={0.3 + j * 0.05} />)}
-              {i === 4 && [0, 1, 2, 3].map((j) => <Conifer key={j} x={x + 16 + j * 22} y={504 - (j % 2) * 3} s={0.55 + (j % 3) * 0.08} c={j % 2 ? MOSS : "#1F5236"} />)}
-            </g>
-            <Tx x={x + 48} y={428} size={20} fill={i === 4 ? LANT : BONE}>{yr}</Tx>
-            <Tx x={x + 48} y={448} size={12} fill={FOG} weight={800}>{lab}</Tx>
+      {/* satu panel lanskap: lava panas -> batu dingin -> lumut -> bibit -> hutan lebat */}
+      <g opacity={seg(t, t864 - 0.2, t864 + 0.5)}>
+        <rect x={18} y={400} width={504} height={176} rx={18} fill="#16262A" stroke={BONE} strokeWidth={3} />
+        <clipPath id="ak-pan"><rect x={18} y={400} width={504} height={176} rx={18} /></clipPath>
+        <g clipPath="url(#ak-pan)">
+          <rect x={18} y={400} width={504} height={176} fill="#1B2F33" />
+          <rect x={18} y={520} width={504} height={56} fill={ROCK} />
+          <path d="M18,520 Q80,508 150,518 T290,516 T430,518 T522,514 V528 H18 Z" fill={ROCK_L} opacity={0.6} />
+          {/* lava panas memudar */}
+          <g opacity={1 - seg(prog, 0.05, 0.3)}>
+            <rect x={18} y={500} width={504} height={76} fill={BLOOD} />
+            <path d={`M18,516 q40,-14 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t24,0`} stroke={LANT} strokeWidth={7} fill="none" />
           </g>
-        );
-      })}
+          {/* lumut */}
+          <g opacity={seg(prog, 0.3, 0.5)}>
+            {Array.from({ length: 16 }, (_, j) => <ellipse key={j} cx={40 + j * 30} cy={520 + (j % 3)} rx={13} ry={6} fill={MOSS_L} />)}
+          </g>
+          {/* bibit lalu pohon */}
+          {Array.from({ length: 13 }, (_, j) => {
+            const k = seg(prog, 0.5 + (j % 5) * 0.04, 0.95);
+            const sc = 0.12 + 0.55 * k + (j % 3) * 0.06 * k;
+            return <Conifer key={j} x={34 + j * 38} y={522 + (j % 2) * 4} s={sc} c={j % 2 ? MOSS : "#1F5236"} sway={Math.sin(t * 1.4 + j) * 1.2} />;
+          })}
+        </g>
+        <path d="M18,400 H522" stroke="none" />
+        <Tx x={34} y={426} size={14} fill={FOG} weight={800} anchor="start">tahun</Tx>
+        <Tx x={84} y={428} size={22} fill={LANT} anchor="start">{String(864 + Math.round(1162 * prog))}</Tx>
+        <Tx x={506} y={426} size={14} fill={BONE} weight={800} anchor="end">{prog < 0.3 ? "lava panas" : prog < 0.5 ? "batu dingin" : prog < 0.78 ? "lumut dan bibit" : "hutan lebat"}</Tx>
+      </g>
       <path d={`M30,604 H${30 + 480 * prog}`} stroke={LANT} strokeWidth={6} strokeLinecap="round" />
       <path d={`M${30 + 480 * prog},604 l-12,-10 M${30 + 480 * prog},604 l-12,10`} stroke={LANT} strokeWidth={6} strokeLinecap="round" opacity={prog > 0.02 ? 1 : 0} />
       <g opacity={seg(t, tN, tN + 0.3)}>
