@@ -6,8 +6,8 @@
   "voice": {
     "provider": "gemini",
     "voiceName": "Sulafat",
-    "speed": 1.0,
-    "style": "Bacakan dalam bahasa Indonesia sebagai pencerita cerita horor: suara rendah, pelan, setengah berbisik, penuh ketegangan. Tempo lambat dan terukur, ada jeda singkat sebelum kata-kata penting, nada menurun misterius. Tetap jelas dan mudah dipahami."
+    "speed": 1.12,
+    "style": "Bacakan dalam bahasa Indonesia seperti pencerita misteri yang seru: suara agak rendah dan tegang, tempo sedang cenderung cepat, ada tekanan dan jeda sangat singkat di kata penting, tidak lambat, tidak berbisik panjang, tidak mengantuk."
   },
   "music": {
     "track": "upbeat"
@@ -36,8 +36,8 @@
         "fakta"
       ],
       "narration": "Hutan Aokigahara di kaki Gunung Fuji, Jepang, hutan yang terkenal serem banget. Aku Piko, si pin peta, dan aku cek enam klaim soal hutan ini. Mitos, atau sebagian benar, atau fakta? Gas!",
-      "delivery": "pelan, berbisik, misterius, tegang",
-      "durationInSeconds": 12
+      "delivery": "tegang, misterius, tapi tempo sedang dan energik",
+      "durationInSeconds": 11
     },
     {
       "type": "stage",
@@ -53,8 +53,8 @@
         "sebagian benar"
       ],
       "narration": "Satu. Kompas selalu error di seluruh hutan Aokigahara. Tebak dulu. Kompas yang ditaruh langsung di batu lava memang bisa melenceng. Tapi kalau dipegang setinggi dada, jalannya normal, dan tentara Jepang latihan navigasi di sana sejak tahun seribu sembilan ratus lima puluh enam. Vonisnya: sebagian benar!",
-      "delivery": "pelan, tenang tapi waspada",
-      "durationInSeconds": 16
+      "delivery": "tegang, misterius, tapi tempo sedang dan energik",
+      "durationInSeconds": 14
     },
     {
       "type": "stage",
@@ -70,8 +70,8 @@
         "mitos"
       ],
       "narration": "Dua. Hutan Aokigahara umurnya ribuan tahun. Benar nggak ya? Hutan ini tumbuh di atas lava letusan Gunung Fuji tahun delapan ratus enam puluh empat. Jadi umurnya sekitar seribu seratus enam puluh tahun, bukan ribuan. Vonisnya: mitos!",
-      "delivery": "pelan, nada rendah, penuh rasa ingin tahu",
-      "durationInSeconds": 15
+      "delivery": "tegang, misterius, tapi tempo sedang dan energik",
+      "durationInSeconds": 13
     },
     {
       "type": "stage",
@@ -89,8 +89,8 @@
         "mitos"
       ],
       "narration": "Tiga. Hutan ini sunyi total karena nggak ada hewan sama sekali. Tebak dulu. Di sana ada beruang hitam Asia, rusa, dan monyet. Sunyinya karena batu lava yang berpori menyerap suara. Vonisnya: mitos!",
-      "delivery": "pelan dan mencekam, jeda sebelum jawaban",
-      "durationInSeconds": 14
+      "delivery": "tegang, misterius, tapi tempo sedang dan energik",
+      "durationInSeconds": 12
     },
     {
       "type": "stage",
@@ -107,8 +107,8 @@
         "sebagian benar"
       ],
       "narration": "Empat. Hutan ini sudah angker sejak zaman dulu. Benar nggak ya? Cerita hantu yurei di sana memang sudah lama. Tapi hutannya jadi makin terkenal seram setelah sebuah novel fiksi tahun seribu sembilan ratus enam puluh. Vonisnya: sebagian benar!",
-      "delivery": "berbisik, merinding, pelan",
-      "durationInSeconds": 15
+      "delivery": "tegang, misterius, tapi tempo sedang dan energik",
+      "durationInSeconds": 13
     },
     {
       "type": "stage",
@@ -125,8 +125,8 @@
         "mitos"
       ],
       "narration": "Lima. Dulu orang tua dibuang ke hutan ini sebagai tradisi. Tebak dulu. Itu legenda yang disebut ubasute. Menurut ensiklopedia Jepang Kodansha, kebiasaan itu nggak pernah umum, dan ceritanya ditelusuri sampai mitologi Buddha dari India. Vonisnya: mitos!",
-      "delivery": "serius, dingin, pelan",
-      "durationInSeconds": 15
+      "delivery": "tegang, misterius, tapi tempo sedang dan energik",
+      "durationInSeconds": 13
     },
     {
       "type": "stage",
@@ -142,8 +142,8 @@
         "fakta"
       ],
       "narration": "Enam. Di kawasan hutan ini ada gua yang esnya beku sepanjang tahun. Benar nggak ya? Namanya Gua Es Narusawa, di dalam gua lava dekat hutan. Esnya nggak mencair walau musim panas. Vonisnya: fakta!",
-      "delivery": "takjub, pelan, nada lega yang tenang",
-      "durationInSeconds": 14
+      "delivery": "tegang, misterius, tapi tempo sedang dan energik",
+      "durationInSeconds": 12
     },
     {
       "type": "stage",
@@ -159,8 +159,8 @@
         "satu fakta"
       ],
       "narration": "Skor akhir: tiga mitos, dua sebagian benar, satu fakta. Daerah mana berikutnya? Tulis di komentar!",
-      "delivery": "pelan, hangat tapi tetap misterius",
-      "durationInSeconds": 9
+      "delivery": "tegang, misterius, tapi tempo sedang dan energik",
+      "durationInSeconds": 8
     }
   ]
 }

@@ -394,6 +394,81 @@ const Stars: React.FC<{ t: number }> = ({ t }) => (
 
 /* ---------- adegan ---------- */
 
+/* ---------- perangkat sinematik: kamera, bayangan batang, sinar, kunang-kunang ---------- */
+
+const Cam: React.FC<{ t: number; z0?: number; z1?: number; dur?: number; cx?: number; cy?: number; px0?: number; px1?: number; children: React.ReactNode }> = ({
+  t, z0 = 1, z1 = 1.12, dur = 10, cx = 270, cy = 500, px0 = 0, px1 = 0, children,
+}) => {
+  const u = ease(clamp01(t / dur));
+  const z = z0 + (z1 - z0) * u;
+  const px = px0 + (px1 - px0) * u;
+  return <g transform={`translate(${cx + px} ${cy}) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>;
+};
+
+const Trunk: React.FC<{ x: number; w: number; c?: string; y0?: number; y1?: number }> = ({ x, w, c = "#040C0A", y0 = 60, y1 = 1060 }) => {
+  const h = w / 2;
+  return (
+    <g>
+      <path d={`M${x - h * 1.5},${y1} C${x - h * 1.1},${y1 - 40} ${x - h},${y1 - 120} ${x - h * 0.8},${y1 - 260} L${x - h * 0.7},${y0} H${x + h * 0.7} L${x + h * 0.8},${y1 - 260} C${x + h},${y1 - 120} ${x + h * 1.1},${y1 - 40} ${x + h * 1.5},${y1} Z`} fill={c} />
+      <path d={`M${x - h * 0.55},${y1 - 20} C${x - h * 0.6},${y1 - 200} ${x - h * 0.5},${y1 - 420} ${x - h * 0.45},${y1 - 560}`} stroke={MOSS} strokeWidth={h * 0.35} strokeLinecap="round" fill="none" opacity={0.55} />
+    </g>
+  );
+};
+
+const Rays: React.FC<{ t: number; xs?: number[]; o?: number; c?: string }> = ({ t, xs = [110, 300, 470], o = 0.09, c = LANT_L }) => (
+  <g opacity={o}>
+    {xs.map((x, i) => {
+      const sw = Math.sin(t * 0.6 + i * 1.7) * 14;
+      return <polygon key={i} points={`${x - 10},90 ${x + 12},90 ${x + 90 + sw},840 ${x - 60 + sw},840`} fill={c} />;
+    })}
+  </g>
+);
+
+const Motes: React.FC<{ t: number; n?: number; c?: string; y0?: number; y1?: number }> = ({ t, n = 16, c = LANT_L, y0 = 230, y1 = 780 }) => (
+  <g>
+    {Array.from({ length: n }, (_, i) => {
+      const x = (((i * 83 + t * (4 + (i % 3) * 3)) % 560) + 560) % 560 - 10;
+      const y = y0 + ((i * 131) % (y1 - y0)) + Math.sin(t * 0.7 + i * 2) * 18;
+      return <circle key={i} cx={x} cy={y} r={1.8 + (i % 3) * 0.7} fill={c} opacity={0.2 + 0.6 * Math.abs(Math.sin(t * 1.5 + i))} />;
+    })}
+  </g>
+);
+
+const Vig: React.FC<{ o?: number }> = ({ o = 0.6 }) => (
+  <g>
+    <defs>
+      <radialGradient id="ak-vig" cx="50%" cy="52%" r="62%">
+        <stop offset="55%" stopColor="#000000" stopOpacity={0} />
+        <stop offset="100%" stopColor="#000000" stopOpacity={o} />
+      </radialGradient>
+    </defs>
+    <rect x={-100} y={-200} width={740} height={1400} fill="url(#ak-vig)" />
+  </g>
+);
+
+const Lamp: React.FC<{ x: number; y: number; c: string; t: number; k: number; n: string; nc: string; label: string; ph: number }> = ({ x, y, c, t, k, n, nc, label, ph }) => {
+  const sw = Math.sin(t * 1.3 + ph) * 3;
+  const f = 0.85 + Math.sin(t * 7 + ph * 3) * 0.07;
+  return (
+    <g opacity={clamp01(k * 1.5)} transform={`translate(${x} 210) rotate(${sw}) translate(${-x} -210)`}>
+      <path d={`M${x},200 V${y - 78}`} stroke="#050A09" strokeWidth={3} />
+      <ellipse cx={x} cy={y} rx={92} ry={100} fill={c} opacity={0.3 * f} filter="url(#ak-glow)" />
+      <g transform={`translate(${x} ${y}) scale(${k})`}>
+        <rect x={-30} y={-84} width={60} height={12} rx={4} fill="#1A120C" />
+        <ellipse cx={0} cy={0} rx={66} ry={78} fill={c} stroke="#1A120C" strokeWidth={4} />
+        <path d="M0,-78 C-30,-40 -30,40 0,78 M0,-78 C30,-40 30,40 0,78 M0,-78 C-56,-30 -56,30 0,78 M0,-78 C56,-30 56,30 0,78" stroke="#1A120C" strokeWidth={2} fill="none" opacity={0.45} />
+        <ellipse cx={0} cy={0} rx={40} ry={52} fill="#FFFFFF" opacity={0.22 * f} />
+        <rect x={-30} y={72} width={60} height={12} rx={4} fill="#1A120C" />
+        <path d="M-12,84 v22 M0,84 v28 M12,84 v22" stroke="#1A120C" strokeWidth={3} strokeLinecap="round" />
+        <Tx x={0} y={26} size={78} fill={nc}>{n}</Tx>
+      </g>
+      <Tx x={x} y={y + 130} size={24} fill={BONE}>{label}</Tx>
+    </g>
+  );
+};
+
+/* ---------- adegan ---------- */
+
 const Hook: React.FC<Ctx> = (ctx) => {
   const { t } = ctx;
   const cu = cueOf(ctx);
@@ -403,32 +478,38 @@ const Hook: React.FC<Ctx> = (ctx) => {
   return (
     <M>
       <Stars t={t} />
+      <Cam t={t} z0={1} z1={1.2} dur={7.5} cx={270} cy={640}>
+        <circle cx={452} cy={470} r={60} fill={LANT_L} opacity={0.14} filter="url(#ak-glow)" />
+        <circle cx={452} cy={470} r={28} fill={LANT_L} opacity={0.95} />
+        <Fuji x={270} y={650} s={1.0} body="#17405A" />
+        {Array.from({ length: 14 }, (_, i) => <Conifer key={"b" + i} x={10 + i * 40} y={664 + (i % 3) * 6} s={0.5 + (i % 4) * 0.08} c={i % 2 ? "#17432F" : "#123828"} sway={Math.sin(t * 1.2 + i) * 1.2} />)}
+        <rect x={0} y={662} width={540} height={200} fill={NIGHT} />
+        {Array.from({ length: 9 }, (_, i) => <Conifer key={"m" + i} x={20 + i * 62} y={742 + (i % 2) * 10} s={0.95 + (i % 3) * 0.12} c={i % 2 ? "#1B4A31" : "#14392A"} sway={Math.sin(t * 1.4 + i * 2) * 1.5} />)}
+        <path d="M252,660 L288,660 L500,860 L40,860 Z" fill="#1B1A21" />
+        <path d="M252,660 L258,660 L90,860 H40 Z M288,660 L282,660 L450,860 H500 Z" fill={MOSS} opacity={0.55} />
+        {[[270, 690, 10], [262, 730, 16], [284, 770, 22], [250, 810, 28], [296, 840, 34]].map(([sx, sy, r], i) => <ellipse key={i} cx={sx} cy={sy} rx={r} ry={r * 0.35} fill={ROCK_L} opacity={0.7} />)}
+        <Fog y={700} t={t} o={0.28} />
+        <g opacity={drop} transform={`translate(0 ${(1 - drop) * -140})`}>
+          <PikoM id="p-akhook" x={236} y={668} s={0.16} t={t} happyAt={99} wave />
+          <Lantern x={226} y={704} s={0.7} t={t} />
+        </g>
+      </Cam>
+      <Trunk x={14} w={96} />
+      <Trunk x={528} w={110} />
+      {[[40, 88, 170], [500, 88, 200], [160, 88, 80], [380, 88, 110]].map(([vx, vy, vl], i) => <Vines key={i} x={vx} y={vy} len={vl} t={t} seed={i} />)}
+      <Rays t={t} xs={[120, 360]} o={0.07} />
+      <Motes t={t} n={18} />
+      <Vig o={0.55} />
       <Title t={t} at={cu("Mitos, atau", 3)} y={176} size={50} rot={-4}>MITOS</Title>
       <Title t={t} at={cu("atau sebagian", 3.6)} y={236} size={30} fill={FOG}>atau</Title>
       <Title t={t} at={cu("fakta", 3.3)} y={330} size={100} fill={LANT} stroke={INKD} rot={3} sw={16}>FAKTA?</Title>
-      <circle cx={430} cy={520} r={34} fill={LANT_L} opacity={0.9} />
-      <Fuji x={270} y={672} s={1.25} />
       <g opacity={pill} transform={`translate(0 ${(1 - pill) * 40})`}>
         <rect x={40} y={352} width={460} height={76} rx={38} fill={MOSS} stroke={BONE} strokeWidth={6} />
         <Tx x={270} y={405} size={34} fill="#FFFFFF">HUTAN AOKIGAHARA</Tx>
       </g>
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
-        <Conifer key={i} x={20 + i * 46} y={655 + (i % 3) * 10} s={0.52 + (i % 4) * 0.1} c={i % 2 ? MOSS : "#1F5236"} sway={Math.sin(t * 1.2 + i) * 1.4} />
-      ))}
-      <rect x={0} y={652} width={540} height={160} fill={NIGHT} />
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-        <Conifer key={i} x={30 + i * 62} y={760 + (i % 2) * 12} s={0.95 + (i % 3) * 0.15} c={i % 2 ? "#1B4A31" : "#14392A"} sway={Math.sin(t * 1.4 + i * 2) * 1.6} />
-      ))}
-      <Ground x={0} y={806} w={540} seed={1} />
-      <Fog y={690} t={t} o={0.22} />
-      {[[24, 88, 150], [498, 88, 190], [150, 88, 90], [392, 88, 110]].map(([vx, vy, vl], i) => <Vines key={i} x={vx} y={vy} len={vl} t={t} seed={i} />)}
       <g opacity={chip} transform={`translate(0 ${(1 - chip) * 10})`}>
-        <rect x={110} y={590} width={320} height={40} rx={20} fill={BONE} stroke={INKD} strokeWidth={4} />
-        <Tx x={270} y={617} size={19} fill={INKD}>±35 km² di kaki Gunung Fuji</Tx>
-      </g>
-      <g opacity={drop} transform={`translate(0 ${(1 - drop) * -120})`}>
-        <PikoM id="p-akhook" x={330} y={740} s={0.2} t={t} happyAt={99} wave />
-        <Lantern x={300} y={766} s={0.7} t={t} />
+        <rect x={110} y={560} width={320} height={40} rx={20} fill={BONE} stroke={INKD} strokeWidth={4} />
+        <Tx x={270} y={587} size={19} fill={INKD}>±35 km² di kaki Gunung Fuji</Tx>
       </g>
     </M>
   );
@@ -439,33 +520,55 @@ const Kompas: React.FC<Ctx> = (ctx) => {
   const cu = cueOf(ctx);
   const V = cu("Vonisnya", 8.6);
   const tL = cu("batu lava", 2.6), tH = cu("setinggi dada", 4.6), tA = cu("seribu sembilan ratus", 6.6);
-  const wob = seg(t, tL, tL + 0.4);
-  const needleL = wob * (Math.sin(t * 3.1) * 48 + Math.sin(t * 7.3) * 18 + 55);
-  const needleR = seg(t, tH, tH + 0.5) * (Math.sin(t * 5) * 1.6);
+  const swap = seg(t, tH - 0.35, tH + 0.2);
+  const needleA = Math.sin(t * 3.1) * 70 + Math.sin(t * 7.3) * 30 + 40 * seg(t, tL, tL + 2);
+  const needleB = seg(t, tH, tH + 0.5) * (Math.sin(t * 5) * 1.4);
+  const pulse = (t * 0.9) % 1;
   return (
     <M>
-      <Head t={t} y={122} a="Kompas di Aokigahara" b="SELALU ERROR?" sb={46} />
-      {/* kiri: kompas di batu lava */}
-      <g>
-        <path d="M18,600 Q70,560 130,572 Q190,580 250,566 V640 H18 Z" fill={ROCK} stroke={ROCK_L} strokeWidth={3} />
-        {[[50, 600], [110, 612], [170, 598], [220, 612], [80, 628]].map(([bx, by], i) => <circle key={i} cx={bx} cy={by} r={3 + (i % 2)} fill={ROCK_L} />)}
-        <Compass x={134} y={514} r={50} ang={needleL} />
+      <Rays t={t} xs={[90, 420]} o={0.06} />
+      {/* bidikan A: kompas di batu lava */}
+      <g opacity={1 - swap}>
+        <Cam t={t} z0={1} z1={1.14} dur={5} cx={270} cy={520}>
+          {Array.from({ length: 7 }, (_, i) => <Conifer key={i} x={10 + i * 88} y={600} s={1.9 + (i % 3) * 0.3} c={i % 2 ? "#17432F" : "#103324"} />)}
+          <rect x={0} y={560} width={540} height={300} fill="#0A1E1B" />
+          <Fog y={590} t={t} o={0.3} />
+          <path d="M30,700 C20,640 90,600 190,596 L360,590 C470,592 520,630 514,700 Z" fill={ROCK} stroke={ROCK_L} strokeWidth={4} />
+          <path d="M60,640 C120,610 240,604 330,606 C420,610 470,624 490,650" stroke={ROCK_L} strokeWidth={5} fill="none" opacity={0.7} />
+          {[[100, 660], [180, 676], [260, 662], [340, 680], [430, 664], [220, 700]].map(([bx, by], i) => <ellipse key={i} cx={bx} cy={by} rx={9 + (i % 3) * 3} ry={5} fill="#17171C" />)}
+          <path d="M40,704 C90,690 140,700 200,692 C260,700 330,690 400,700 C450,694 500,700 520,704 L520,760 H40 Z" fill={MOSS} opacity={0.9} />
+          {[0, 1, 2].map((i) => {
+            const u = (pulse + i / 3) % 1;
+            return <circle key={i} cx={270} cy={510} r={100 + u * 70} fill="none" stroke={BLOOD} strokeWidth={4} strokeDasharray="10 10" opacity={(1 - u) * 0.7 * seg(t, tL, tL + 0.4)} />;
+          })}
+          <Compass x={270} y={510} r={96} ang={needleA} />
+        </Cam>
         <g opacity={seg(t, tL, tL + 0.4)}>
-          <rect x={26} y={656} width={214} height={36} rx={18} fill={BLOOD} stroke={INKD} strokeWidth={4} />
-          <Tx x={133} y={680} size={15} fill="#FFFFFF">di batu lava: melenceng</Tx>
+          <rect x={120} y={730} width={300} height={40} rx={20} fill={BLOOD} stroke={INKD} strokeWidth={4} />
+          <Tx x={270} y={757} size={19} fill="#FFFFFF">di batu lava: melenceng</Tx>
         </g>
       </g>
-      {/* kanan: dipegang setinggi dada */}
-      <g>
-        <Hiker x={392} y={640} s={2.1} t={t} />
-        <Compass x={392} y={640 - 45 * 2.1} r={26} ang={needleR} />
-        <g opacity={seg(t, tH, tH + 0.4)}>
-          <rect x={290} y={656} width={224} height={36} rx={18} fill={TEAL} stroke={INKD} strokeWidth={4} />
-          <Tx x={402} y={681} size={17} fill="#FFFFFF">setinggi dada: normal</Tx>
+      {/* bidikan B: dipegang setinggi dada */}
+      <g opacity={swap}>
+        <Cam t={Math.max(0, t - tH)} z0={1.14} z1={1.02} dur={5} cx={270} cy={560}>
+          {Array.from({ length: 7 }, (_, i) => <Conifer key={i} x={10 + i * 88} y={640} s={1.5 + (i % 3) * 0.3} c={i % 2 ? "#17432F" : "#103324"} sway={Math.sin(t * 1.2 + i) * 1.2} />)}
+          <rect x={0} y={640} width={540} height={260} fill="#0A1E1B" />
+          <Fog y={650} t={t} o={0.3} />
+          <circle cx={270} cy={560} r={130} fill={LANT_L} opacity={0.06} filter="url(#ak-glow)" />
+          <Hiker x={270} y={790} s={3.2} t={t} />
+          <Compass x={270} y={790 - 45 * 3.2 - 4} r={38} ang={needleB} />
+          <Ground x={0} y={810} w={540} seed={4} />
+        </Cam>
+        <g opacity={seg(t, tH + 0.2, tH + 0.6)}>
+          <rect x={120} y={204} width={300} height={40} rx={20} fill={TEAL} stroke={INKD} strokeWidth={4} />
+          <Tx x={270} y={231} size={19} fill="#FFFFFF">setinggi dada: normal</Tx>
         </g>
+        <Chip x={30} y={258} w={480} h={36} size={15} k={pop(t, tA)} fill={BONE}>tentara Jepang latihan navigasi sejak 1956</Chip>
       </g>
-      <Chip x={24} y={716} w={384} h={34} size={14} k={pop(t, tA)} fill={BONE}>tentara Jepang latihan navigasi sejak 1956</Chip>
-      <Stamp v={labels[1]} t={t} x={40} y={768} at={V} />
+      <Motes t={t} n={12} />
+      <Vig o={0.5} />
+      <Head t={t} y={122} a="Kompas di Aokigahara" b="SELALU ERROR?" sb={46} />
+      <Stamp v={labels[1]} t={t} x={40} y={770} at={V} />
       <PikoM id="p-akkom" x={420} y={716} s={0.18} t={t} happyAt={V} />
     </M>
   );
@@ -476,59 +579,59 @@ const Umur: React.FC<Ctx> = (ctx) => {
   const cu = cueOf(ctx);
   const V = cu("Vonisnya", 8.6);
   const t864 = cu("delapan ratus enam puluh empat", 2.6), tN = cu("seribu seratus enam puluh", 4.6), tR = cu("bukan ribuan", 6.4);
-  const prog = seg(t, t864, t864 + 3.2);
+  const prog = seg(t, t864 + 0.4, t864 + 4.2);
   const n = Math.round(1162 * seg(t, tN, tN + 1.2));
-  const cards: [string, string][] = [["864", "lava Fuji"], ["+100", "batu dingin"], ["+300", "lumut"], ["+700", "pohon kecil"], ["2026", "hutan lebat"]];
+  const hot = 1 - seg(prog, 0.05, 0.5);
+  const trees: [number, number, number][] = [[150, 470, 0.34], [390, 470, 0.34], [100, 560, 0.5], [440, 560, 0.5], [60, 680, 0.78], [480, 680, 0.78], [170, 640, 0.62], [370, 640, 0.62], [30, 790, 1.05], [510, 790, 1.05], [130, 760, 0.9], [410, 760, 0.9]];
   return (
     <M>
-      <Head t={t} y={122} a="Hutan Aokigahara" b="UMURNYA RIBUAN TAHUN?" sb={33} />
-      <Fuji x={270} y={384} s={0.75} body="#3A2236" />
-      <g opacity={seg(t, t864 - 0.4, t864 + 0.4)}>
-        <path d="M270,252 C255,272 246,320 214,384 H326 C294,320 285,272 270,252 Z" fill={BLOOD} opacity={0.85} />
-        <path d="M270,252 C264,280 260,330 244,384 H296 C280,330 276,280 270,252 Z" fill={LANT} opacity={0.9} />
-      </g>
-      {/* satu panel lanskap: lava panas -> batu dingin -> lumut -> bibit -> hutan lebat */}
-      <g opacity={seg(t, t864 - 0.2, t864 + 0.5)}>
-        <rect x={18} y={400} width={504} height={176} rx={18} fill="#16262A" stroke={BONE} strokeWidth={3} />
-        <clipPath id="ak-pan"><rect x={18} y={400} width={504} height={176} rx={18} /></clipPath>
-        <g clipPath="url(#ak-pan)">
-          <rect x={18} y={400} width={504} height={176} fill="#1B2F33" />
-          <rect x={18} y={520} width={504} height={56} fill={ROCK} />
-          <path d="M18,520 Q80,508 150,518 T290,516 T430,518 T522,514 V528 H18 Z" fill={ROCK_L} opacity={0.6} />
-          {/* lava panas memudar */}
-          <g opacity={1 - seg(prog, 0.05, 0.3)}>
-            <rect x={18} y={500} width={504} height={76} fill={BLOOD} />
-            <path d={`M18,516 q40,-14 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t24,0`} stroke={LANT} strokeWidth={7} fill="none" />
-          </g>
-          {/* lumut */}
-          <g opacity={seg(prog, 0.3, 0.5)}>
-            {Array.from({ length: 16 }, (_, j) => <ellipse key={j} cx={40 + j * 30} cy={520 + (j % 3)} rx={13} ry={6} fill={MOSS_L} />)}
-          </g>
-          {/* bibit lalu pohon */}
-          {Array.from({ length: 13 }, (_, j) => {
-            const k = seg(prog, 0.5 + (j % 5) * 0.04, 0.95);
-            const sc = 0.12 + 0.55 * k + (j % 3) * 0.06 * k;
-            return <Conifer key={j} x={34 + j * 38} y={522 + (j % 2) * 4} s={sc} c={j % 2 ? MOSS : "#1F5236"} sway={Math.sin(t * 1.4 + j) * 1.2} />;
-          })}
+      <Cam t={t} z0={1} z1={1.1} dur={10} cx={270} cy={450}>
+        <Fuji x={270} y={450} s={0.95} body="#2B1A2C" />
+        {/* kawah menyala dan asap */}
+        <g opacity={Math.max(0.35, hot)}>
+          <circle cx={270} cy={284} r={34 + Math.sin(t * 8) * 3} fill={LANT} opacity={0.55} filter="url(#ak-glow)" />
+          <path d="M252,284 Q270,266 288,284 Q270,296 252,284 Z" fill={LANT_L} />
         </g>
-        <path d="M18,400 H522" stroke="none" />
-        <Tx x={34} y={426} size={14} fill={FOG} weight={800} anchor="start">tahun</Tx>
-        <Tx x={84} y={428} size={22} fill={LANT} anchor="start">{String(864 + Math.round(1162 * prog))}</Tx>
-        <Tx x={506} y={426} size={14} fill={BONE} weight={800} anchor="end">{prog < 0.3 ? "lava panas" : prog < 0.5 ? "batu dingin" : prog < 0.78 ? "lumut dan bibit" : "hutan lebat"}</Tx>
+        {[0, 1, 2, 3].map((i) => {
+          const u = (t * 0.25 + i * 0.25) % 1;
+          return <ellipse key={i} cx={270 + Math.sin(u * 5 + i) * 18} cy={270 - u * 70} rx={20 + u * 30} ry={12 + u * 16} fill="#3A2A30" opacity={0.55 * (1 - u) * (0.4 + hot)} />;
+        })}
+        <rect x={0} y={450} width={540} height={400} fill="#14110F" opacity={0} />
+        {/* sungai lava yang mendingin */}
+        <path d="M258,300 L282,300 L330,450 L220,450 Z" fill={ROCK_L} />
+        <path d="M220,450 L330,450 L520,860 L20,860 Z" fill={ROCK} />
+        <path d="M258,300 L282,300 L330,450 L520,860 L20,860 L220,450 Z" fill={BLOOD} opacity={hot * 0.95} />
+        <path d="M268,310 L274,310 L292,450 L360,860 L180,860 L250,450 Z" fill={LANT} opacity={hot * 0.9} />
+        {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${200 + i * 28},${480 + i * 70} q${30 + i * 6},-14 ${60 + i * 10},0`} stroke={LANT_L} strokeWidth={4} fill="none" opacity={hot * (0.5 + 0.5 * Math.sin(t * 5 + i))} />)}
+        {/* hutan tumbuh rapat, makin lebat ke arah penonton */}
+        {Array.from({ length: 34 }, (_, i) => {
+          const row = i % 4;
+          const ty = 520 + row * 90 + ((i * 17) % 30);
+          const tx = ((i * 97) % 600) - 30;
+          const sc = 0.4 + row * 0.28 + ((i * 7) % 5) * 0.03;
+          const k = seg(prog, 0.35 + (i % 8) * 0.06, 0.98);
+          if (k <= 0) return null;
+          return <Conifer key={i} x={tx} y={ty} s={sc * (0.1 + 0.9 * k)} c={i % 3 === 0 ? MOSS : i % 3 === 1 ? "#1F5236" : "#17432F"} sway={Math.sin(t * 1.3 + i) * 1.4} />;
+        })}
+      </Cam>
+      <Motes t={t} n={10} c={LANT} />
+      <Vig o={0.5} />
+      <Head t={t} y={122} a="Hutan Aokigahara" b="UMURNYA RIBUAN TAHUN?" sb={33} />
+      <g opacity={seg(t, t864 - 0.3, t864 + 0.4)}>
+        <rect x={130} y={196} width={280} height={58} rx={29} fill={INKD} opacity={0.75} stroke={LANT} strokeWidth={3} />
+        <Tx x={270} y={238} size={36} fill={LANT}>{`tahun ${864 + Math.round(1162 * prog)}`}</Tx>
       </g>
-      <path d={`M30,604 H${30 + 480 * prog}`} stroke={LANT} strokeWidth={6} strokeLinecap="round" />
-      <path d={`M${30 + 480 * prog},604 l-12,-10 M${30 + 480 * prog},604 l-12,10`} stroke={LANT} strokeWidth={6} strokeLinecap="round" opacity={prog > 0.02 ? 1 : 0} />
       <g opacity={seg(t, tN, tN + 0.3)}>
-        <rect x={110} y={630} width={320} height={80} rx={22} fill={BONE} stroke={INKD} strokeWidth={4} />
-        <Tx x={270} y={684} size={40} fill={INKD}>{`±${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} tahun`}</Tx>
-        <Tx x={270} y={652} size={14} fill={INKD} weight={800}>umur hutan sampai sekarang</Tx>
+        <rect x={110} y={660} width={320} height={76} rx={22} fill={BONE} stroke={INKD} strokeWidth={4} />
+        <Tx x={270} y={714} size={38} fill={INKD}>{`±${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} tahun`}</Tx>
+        <Tx x={270} y={683} size={13} fill={INKD} weight={800}>umur hutan sampai sekarang</Tx>
       </g>
       <g opacity={seg(t, tR, tR + 0.4)}>
-        <rect x={150} y={722} width={240} height={30} rx={15} fill="none" stroke={FOG} strokeWidth={2.5} strokeDasharray="6 5" />
-        <Tx x={270} y={743} size={15} fill={FOG}>bukan ribuan tahun</Tx>
-        <path d="M156,737 H384" stroke={BLOOD} strokeWidth={3} />
+        <rect x={150} y={612} width={240} height={30} rx={15} fill={INKD} opacity={0.8} stroke={FOG} strokeWidth={2.5} strokeDasharray="6 5" />
+        <Tx x={270} y={633} size={15} fill={FOG}>bukan ribuan tahun</Tx>
+        <path d="M156,627 H384" stroke={BLOOD} strokeWidth={3} />
       </g>
-      <Stamp v={labels[1]} t={t} x={40} y={772} at={V} />
+      <Stamp v={labels[1]} t={t} x={40} y={770} at={V} />
       <PikoM id="p-akumur" x={430} y={730} s={0.16} t={t} happyAt={V} />
     </M>
   );
@@ -540,31 +643,42 @@ const Sunyi: React.FC<Ctx> = (ctx) => {
   const V = cu("Vonisnya", 8.6);
   const tB = cu("beruang", 2.4), tD = cu("rusa", 3.4), tM = cu("monyet", 4.2), tR = cu("berpori", 5.8);
   const wave = (t * 0.8) % 1;
+  const an = (at: number, el: React.ReactNode) => (
+    <g opacity={clamp01(pop(t, at) * 1.5)} transform={`translate(0 ${(1 - pop(t, at)) * 26})`}>{el}</g>
+  );
   return (
     <M>
-      <Head t={t} y={122} a="Hutan Aokigahara sunyi" b="KARENA TANPA HEWAN?" sb={34} />
-      {[0, 1, 2, 3, 4, 5].map((i) => <Conifer key={i} x={30 + i * 100} y={470} s={1.1 + (i % 3) * 0.2} c={i % 2 ? "#1B4A31" : "#14392A"} sway={Math.sin(t * 1.3 + i) * 1.2} />)}
-      <Ground x={0} y={474} w={540} seed={3} />
-      <g opacity={clamp01(pop(t, tD) * 1.5)} transform={`translate(0 ${(1 - pop(t, tD)) * 20})`}><Deer x={140} y={466} s={1.1} t={t} /></g>
-      <g opacity={clamp01(pop(t, tB) * 1.5)} transform={`translate(0 ${(1 - pop(t, tB)) * 20})`}><Bear x={300} y={466} s={1.2} t={t} /></g>
-      <g opacity={clamp01(pop(t, tM) * 1.5)} transform={`translate(0 ${(1 - pop(t, tM)) * 20})`}><Macaque x={450} y={466} s={1.3} t={t} /></g>
-      {[[140, "rusa", tD], [300, "beruang hitam", tB], [450, "monyet", tM]].map(([x, l, at], i) => (
-        <g key={i} opacity={seg(t, (at as number) + 0.3, (at as number) + 0.7)}>
-          <Tx x={x as number} y={496} size={17} fill={LANT}>{l as string}</Tx>
-        </g>
-      ))}
+      <Cam t={t} z0={1.2} z1={1.2} dur={10} cx={270} cy={520} px0={42} px1={-42}>
+        {Array.from({ length: 9 }, (_, i) => <Conifer key={i} x={-30 + i * 78} y={560} s={2.1 + (i % 3) * 0.35} c={i % 2 ? "#17432F" : "#103324"} sway={Math.sin(t * 1.1 + i) * 1} />)}
+        <rect x={-60} y={540} width={660} height={300} fill="#0A1E1B" />
+        <Fog y={560} t={t} o={0.3} />
+        {[40, 200, 340, 500].map((x, i) => <Trunk key={i} x={x} w={44 + (i % 2) * 14} c="#07150F" y0={80} y1={640} />)}
+        <Ground x={-40} y={650} w={620} seed={3} />
+        {an(tD, <Deer x={110} y={646} s={1.45} t={t} />)}
+        {an(tB, <Bear x={290} y={646} s={1.55} t={t} />)}
+        {an(tM, <Macaque x={455} y={646} s={1.7} t={t} />)}
+        {[[110, "rusa", tD], [290, "beruang hitam", tB], [455, "monyet", tM]].map(([x, l, at], i) => (
+          <g key={i} opacity={seg(t, (at as number) + 0.3, (at as number) + 0.7)}>
+            <Tx x={x as number} y={682} size={19} fill={LANT} stroke={INKD} sw={5}>{l as string}</Tx>
+          </g>
+        ))}
+      </Cam>
+      <Rays t={t} xs={[70, 330]} o={0.07} />
+      <Motes t={t} n={14} />
+      <Vig o={0.55} />
       {/* batu lava berpori */}
-      <rect x={20} y={540} width={500} height={150} rx={20} fill={ROCK} stroke={ROCK_L} strokeWidth={4} />
-      {Array.from({ length: 22 }, (_, i) => <ellipse key={i} cx={60 + (i % 11) * 42} cy={580 + Math.floor(i / 11) * 70 + (i % 3) * 6} rx={10 + (i % 3) * 3} ry={8 + (i % 2) * 3} fill="#0E0E12" />)}
+      <rect x={20} y={716} width={380} height={84} rx={18} fill={ROCK} stroke={ROCK_L} strokeWidth={4} />
+      {Array.from({ length: 18 }, (_, i) => <ellipse key={i} cx={50 + (i % 9) * 38} cy={736 + Math.floor(i / 9) * 38 + (i % 3) * 4} rx={9 + (i % 3) * 2} ry={7 + (i % 2) * 2} fill="#0E0E12" />)}
       <g opacity={seg(t, tR - 0.3, tR + 0.4)}>
         {[0, 1, 2].map((i) => {
           const u = (wave + i * 0.18) % 1;
-          return <path key={i} d={`M${20 + u * 120},${560 + i * 40} q10,-14 0,-28 q-10,14 0,28`} stroke={LANT_L} strokeWidth={4} fill="none" opacity={1 - u} />;
+          return <path key={i} d={`M${24 + u * 100},${742 + i * 22} q10,-12 0,-24 q-10,12 0,24`} stroke={LANT_L} strokeWidth={4} fill="none" opacity={1 - u} />;
         })}
-        <path d="M40,610 H210" stroke={LANT_L} strokeWidth={3} strokeDasharray="4 8" />
-        <Tx x={270} y={716} size={20} fill={BONE}>batu lava berpori menyerap suara</Tx>
+        <rect x={40} y={742} width={340} height={30} rx={15} fill={BONE} stroke={INKD} strokeWidth={3} />
+        <Tx x={210} y={763} size={15} fill={INKD}>batu lava berpori menyerap suara</Tx>
       </g>
-      <Stamp v={labels[1]} t={t} x={40} y={745} at={V} />
+      <Head t={t} y={122} a="Hutan Aokigahara sunyi" b="KARENA TANPA HEWAN?" sb={34} />
+      <Stamp v={labels[1]} t={t} x={40} y={196} at={V} />
       <PikoM id="p-aksun" x={420} y={716} s={0.18} t={t} happyAt={V} />
     </M>
   );
@@ -575,41 +689,52 @@ const Angker: React.FC<Ctx> = (ctx) => {
   const cu = cueOf(ctx);
   const V = cu("Vonisnya", 8.6);
   const tY = cu("yurei", 2.4), tN = cu("novel", 5.2), tF = cu("seram", 6.8);
-  const y = seg(t, tY - 0.3, tY + 0.5);
+  const y = seg(t, tY - 0.3, tY + 0.7);
+  const shift = seg(t, tN - 0.3, tN + 0.5);
+  const fl = 0.8 + 0.2 * Math.sin(t * 9) * Math.sin(t * 3.3);
   const nv = pop(t, tN);
   return (
     <M>
-      <Head t={t} y={122} a="Hutan ini angker" b="SEJAK ZAMAN DULU?" sb={44} />
       <Stars t={t} />
-      <g opacity={y}>
-        <circle cx={150} cy={340} r={110} fill="#6E8DB8" opacity={0.18} />
-        <Yurei x={150} y={440} s={1.25} t={t} />
-        <Hitodama x={46} y={330} s={0.8} t={t} />
-        <Hitodama x={252} y={372} s={0.65} t={t} c="#9FE8B4" />
-        <rect x={24} y={510} width={252} height={34} rx={17} fill={BONE} stroke={INKD} strokeWidth={4} />
-        <Tx x={150} y={532} size={14} fill={INKD}>cerita hantu yurei: sudah lama</Tx>
+      <Cam t={t} z0={1} z1={1.2} dur={7} cx={270} cy={500} px0={0} px1={-18}>
+        <circle cx={270} cy={420} r={150} fill="#7FA0CC" opacity={0.12} filter="url(#ak-glow)" />
+        <circle cx={270} cy={340} r={46} fill="#DCE8F5" opacity={0.85} />
+        {Array.from({ length: 9 }, (_, i) => <Conifer key={i} x={-20 + i * 70} y={640} s={1.8 + (i % 3) * 0.3} c={i % 2 ? "#1C2A44" : "#16223A"} sway={Math.sin(t * 1.1 + i) * 1} />)}
+        <rect x={-40} y={630} width={620} height={240} fill="#0C1426" />
+        <Fog y={620} t={t} o={0.3} />
+        <Ground x={-20} y={800} w={580} seed={5} />
+        <g opacity={y * (1 - 0.5 * shift) * fl} transform={`translate(${-shift * 90} ${-Math.sin(t * 1.4) * 8})`}>
+          <Yurei x={270} y={640} s={1.75} t={t} />
+        </g>
+        <Hitodama x={120} y={430 + Math.sin(t * 1.2) * 10} s={1.1} t={t} />
+        <Hitodama x={420} y={470 + Math.sin(t * 1.5 + 1) * 10} s={0.9} t={t} c="#9FE8B4" />
+        <Hitodama x={330} y={360 + Math.sin(t * 1.1 + 2) * 8} s={0.8} t={t} c="#B7A4FF" />
+      </Cam>
+      <Trunk x={10} w={90} c="#03070F" />
+      <Trunk x={532} w={100} c="#03070F" />
+      <Motes t={t} n={10} c="#9FD8FF" />
+      {/* novel */}
+      <g opacity={clamp01(nv * 1.5)} transform={`translate(380 520) scale(${nv * 1.15}) translate(-380 -520)`}>
+        <circle cx={380} cy={520} r={110} fill={LANT} opacity={0.2} filter="url(#ak-glow)" />
+        <rect x={320} y={436} width={120} height={168} rx={8} fill="#7A2B2B" stroke={INKD} strokeWidth={4} />
+        <rect x={320} y={436} width={16} height={168} rx={4} fill="#5A1E1E" />
+        <rect x={346} y={462} width={80} height={60} rx={6} fill={BONE} />
+        <Tx x={386} y={486} size={13} fill={INKD}>NOVEL</Tx>
+        <Tx x={386} y={506} size={13} fill={INKD}>FIKSI</Tx>
+        <Tx x={386} y={558} size={34} fill={LANT_L}>1960</Tx>
+        <path d="M346,574 H426" stroke={LANT_L} strokeWidth={3} />
       </g>
-      <g opacity={seg(t, tN - 0.4, tN)}>
-        <path d="M262,380 H300 M290,368 L304,380 L290,392" stroke={LANT} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-      <g opacity={clamp01(nv * 1.5)} transform={`translate(400 400) scale(${nv}) translate(-400 -400)`}>
-        <rect x={340} y={318} width={120} height={168} rx={8} fill="#7A2B2B" stroke={INKD} strokeWidth={4} />
-        <rect x={340} y={318} width={16} height={168} rx={4} fill="#5A1E1E" />
-        <rect x={366} y={344} width={80} height={60} rx={6} fill={BONE} />
-        <Tx x={406} y={368} size={13} fill={INKD}>NOVEL</Tx>
-        <Tx x={406} y={388} size={13} fill={INKD}>FIKSI</Tx>
-        <Tx x={406} y={440} size={34} fill={LANT_L}>1960</Tx>
-        <path d="M366,456 H446" stroke={LANT_L} strokeWidth={3} />
+      <Vig o={0.65} />
+      <Head t={t} y={122} a="Hutan ini angker" b="SEJAK ZAMAN DULU?" sb={44} />
+      <g opacity={seg(t, tY + 0.4, tY + 0.8) * (1 - seg(t, tF - 0.2, tF + 0.1))}>
+        <rect x={40} y={716} width={330} height={36} rx={18} fill={BONE} stroke={INKD} strokeWidth={4} />
+        <Tx x={205} y={740} size={15} fill={INKD}>cerita hantu yurei: sudah lama</Tx>
       </g>
       <g opacity={seg(t, tF, tF + 0.5)}>
-        <rect x={290} y={512} width={236} height={50} rx={25} fill={LANT} stroke={INKD} strokeWidth={4} />
-        <Tx x={408} y={544} size={18} fill={INKD}>makin terkenal seram</Tx>
+        <rect x={40} y={716} width={330} height={36} rx={18} fill={LANT} stroke={INKD} strokeWidth={4} />
+        <Tx x={205} y={740} size={17} fill={INKD}>makin terkenal seram</Tx>
       </g>
-      <g opacity={seg(t, tF + 0.4, tF + 1.0)}>
-        {[0, 1, 2].map((i) => <Conifer key={i} x={300 + i * 66} y={680} s={0.9} c="#14392A" />)}
-        <Fog y={650} t={t} o={0.25} />
-      </g>
-      <Stamp v={labels[1]} t={t} x={40} y={730} at={V} />
+      <Stamp v={labels[1]} t={t} x={40} y={768} at={V} />
       <PikoM id="p-akang" x={420} y={716} s={0.18} t={t} happyAt={V} />
     </M>
   );
@@ -620,35 +745,69 @@ const Ubasute: React.FC<Ctx> = (ctx) => {
   const cu = cueOf(ctx);
   const V = cu("Vonisnya", 8.6);
   const tU = cu("ubasute", 2.4), tK = cu("Kodansha", 4.8), tI = cu("India", 6.6);
-  const arc = seg(t, tI - 0.4, tI + 1.6);
-  const ax = 100 + (440 - 100) * arc;
-  const ay = 500 - Math.sin(arc * Math.PI) * 110;
+  const pan = 500 * seg(t, tK - 0.7, tK - 0.1) + 500 * seg(t, tI - 0.9, tI - 0.2);
+  const open = ease(clamp01((t - 0.1) / 0.9));
+  const arc = seg(t, tI, tI + 1.8);
+  const bx = 1110 + (1470 - 1110) * arc;
+  const by = 470 - Math.sin(arc * Math.PI) * 90;
+  const ink = "#1A1410";
   return (
     <M>
-      <Head t={t} y={122} a="Orang tua dibuang ke hutan" b="TRADISI ZAMAN DULU?" sb={36} />
-      <g opacity={seg(t, tU - 0.2, tU + 0.5)}>
-        <rect x={70} y={210} width={400} height={110} rx={14} fill={BONE} stroke={INKD} strokeWidth={4} />
-        <rect x={56} y={202} width={20} height={126} rx={10} fill="#C7B68E" stroke={INKD} strokeWidth={3} />
-        <rect x={464} y={202} width={20} height={126} rx={10} fill="#C7B68E" stroke={INKD} strokeWidth={3} />
-        <Tx x={270} y={254} size={26} fill={INKD}>legenda "ubasute"</Tx>
-        <Tx x={270} y={290} size={16} fill="#5A4A2E" weight={800}>cerita rakyat, bukan catatan sejarah</Tx>
-      </g>
-      <g opacity={seg(t, tK - 0.2, tK + 0.5)}>
-        <rect x={40} y={350} width={460} height={110} rx={18} fill="#3A2C1C" stroke={BONE} strokeWidth={3} />
-        <Tx x={270} y={384} size={17} fill={LANT}>Ensiklopedia Kodansha:</Tx>
-        <Tx x={270} y={414} size={20} fill={BONE}>"tidak pernah jadi kebiasaan umum"</Tx>
-        <circle cx={460} cy={440} r={16} fill="none" stroke={LANT} strokeWidth={4} /><path d="M472,452 L486,466" stroke={LANT} strokeWidth={5} strokeLinecap="round" />
-      </g>
-      <g opacity={seg(t, tI - 0.5, tI)}>
-        <path d="M100,560 Q270,440 440,560" stroke={FOG} strokeWidth={3} fill="none" strokeDasharray="8 8" />
-        <circle cx={100} cy={560} r={10} fill={YEL} stroke={INKD} strokeWidth={3} /><Tx x={100} y={592} size={18} fill={YEL}>India</Tx>
-        <circle cx={440} cy={560} r={10} fill={BLOOD} stroke={INKD} strokeWidth={3} /><Tx x={440} y={592} size={18} fill={BLOOD}>Jepang</Tx>
-        <g transform={`translate(${ax} ${ay + 60})`}>
-          <rect x={-14} y={-10} width={28} height={20} rx={4} fill={BONE} stroke={INKD} strokeWidth={3} />
-          <rect x={-18} y={-12} width={6} height={24} rx={3} fill="#C7B68E" stroke={INKD} strokeWidth={2} /><rect x={12} y={-12} width={6} height={24} rx={3} fill="#C7B68E" stroke={INKD} strokeWidth={2} />
+      <Rays t={t} xs={[260]} o={0.05} c={BONE} />
+      <g transform={`translate(270 330) scale(1 ${0.12 + 0.88 * open}) translate(-270 -330)`}>
+        <rect x={24} y={190} width={492} height={392} rx={10} fill="#E8D9B0" stroke={ink} strokeWidth={4} />
+        <clipPath id="ak-scroll"><rect x={36} y={206} width={468} height={360} /></clipPath>
+        <g clipPath="url(#ak-scroll)">
+          <g transform={`translate(${-pan} 0)`}>
+            {/* panel 1: gunung tinta dan kuil */}
+            <path d="M0,520 C60,420 120,300 190,380 C240,430 280,260 360,340 C420,400 450,330 520,420 V566 H0 Z" fill="#8C7B5E" opacity={0.55} />
+            <path d="M0,540 C70,470 130,380 200,450 C260,500 300,360 380,430 C440,480 480,440 520,500 V566 H0 Z" fill="#4B3E2C" opacity={0.8} />
+            {[70, 120, 400, 450].map((px, i) => <path key={i} d={`M${px},540 l-16,-46 h8 l-14,-34 h8 l-12,-30 l12,30 h8 l-14,34 h8 Z`} fill={ink} opacity={0.85} />)}
+            <path d="M260,510 v-60 M236,452 h48 M244,436 h32 l-6,-14 h-20 z" stroke={ink} strokeWidth={5} fill="none" />
+            <path d="M0,330 C80,310 140,350 220,330 S380,320 520,340" stroke="#E8D9B0" strokeWidth={26} opacity={0.65} fill="none" />
+            <g opacity={seg(t, tU - 0.2, tU + 0.5)}>
+              <rect x={60} y={226} width={400} height={74} rx={10} fill="#E8D9B0" opacity={0.9} stroke={ink} strokeWidth={3} />
+              <Tx x={260} y={266} size={32} fill={ink}>legenda "ubasute"</Tx>
+              <Tx x={260} y={290} size={14} fill="#5A4A2E" weight={800}>cerita rakyat, bukan catatan sejarah</Tx>
+            </g>
+            {/* panel 2: kutipan Kodansha */}
+            <rect x={540} y={230} width={420} height={300} rx={8} fill="#D9C79A" stroke={ink} strokeWidth={3} />
+            <path d="M560,250 H940 M560,512 H940" stroke={ink} strokeWidth={2} opacity={0.5} />
+            <Tx x={750} y={310} size={20} fill="#7A2B2B">Ensiklopedia Kodansha</Tx>
+            <Tx x={750} y={376} size={25} fill={ink}>"tidak pernah jadi</Tx>
+            <Tx x={750} y={410} size={25} fill={ink}>kebiasaan umum"</Tx>
+            <rect x={726} y={450} width={48} height={48} rx={6} fill="#C0392B" stroke={ink} strokeWidth={3} />
+            <path d="M738,462 h24 M738,474 h24 M738,486 h24 M750,462 v24" stroke="#FFF3D6" strokeWidth={3} />
+            {/* panel 3: peta India ke Jepang */}
+            {[0, 1, 2].map((i) => <path key={i} d={`M1010,${440 + i * 36} q30,-12 60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0`} stroke="#A38E62" strokeWidth={2.5} fill="none" opacity={0.6} />)}
+            <path d="M1040,330 C1090,320 1150,340 1170,390 C1180,440 1130,500 1100,540 C1070,500 1040,430 1040,330 Z" fill="#7C8A56" stroke={ink} strokeWidth={3} />
+            <path d="M1090,340 L1090,300 M1080,312 h20" stroke={ink} strokeWidth={4} />
+            <path d="M1075,420 l15,-34 l15,34 Z M1070,420 h40" fill="#4B3E2C" stroke={ink} strokeWidth={3} />
+            <g fill="#7C8A56" stroke={ink} strokeWidth={3}>
+              <ellipse cx={1410} cy={360} rx={20} ry={56} transform="rotate(25 1410 360)" />
+              <ellipse cx={1380} cy={440} rx={16} ry={42} transform="rotate(35 1380 440)" />
+              <ellipse cx={1340} cy={490} rx={22} ry={12} transform="rotate(20 1340 490)" />
+            </g>
+            <path d="M1110,520 C1200,430 1280,430 1350,470" stroke="#7A2B2B" strokeWidth={3} strokeDasharray="8 8" fill="none" />
+            <Tx x={1100} y={566} size={22} fill={ink}>India</Tx>
+            <Tx x={1380} y={546} size={22} fill="#7A2B2B">Jepang</Tx>
+            <g transform={`translate(${1110 + 240 * arc} ${500 - Math.sin(arc * Math.PI) * 52 - arc * 30})`} opacity={seg(t, tI - 0.3, tI)}>
+              <path d="M-20,0 H20 L14,12 H-14 Z" fill="#5A3A20" stroke={ink} strokeWidth={2} />
+              <path d="M2,0 V-28 L20,-8 Z" fill={BONE} stroke={ink} strokeWidth={2} />
+              <circle cx={-6} cy={-10} r={5} fill="#E0AE86" stroke={ink} strokeWidth={1.5} /><path d="M-12,0 v-9 h12 v9" fill="#E08A30" stroke={ink} strokeWidth={1.5} />
+            </g>
+          </g>
         </g>
-        <rect x={30} y={622} width={480} height={34} rx={17} fill={YEL} stroke={INKD} strokeWidth={4} />
-        <Tx x={270} y={645} size={15} fill={INKD}>ceritanya ditelusuri ke mitologi Buddha dari India</Tx>
+        {/* gagang gulungan */}
+        <rect x={12} y={180} width={516} height={16} rx={8} fill="#6B4A2A" stroke={ink} strokeWidth={3} />
+        <rect x={12} y={576} width={516} height={16} rx={8} fill="#6B4A2A" stroke={ink} strokeWidth={3} />
+      </g>
+      <Motes t={t} n={8} c={BONE} y0={250} y1={700} />
+      <Vig o={0.5} />
+      <Head t={t} y={122} a="Orang tua dibuang ke hutan" b="TRADISI ZAMAN DULU?" sb={36} />
+      <g opacity={seg(t, tI + 0.3, tI + 0.8)}>
+        <rect x={30} y={622} width={480} height={36} rx={18} fill={YEL} stroke={INKD} strokeWidth={4} />
+        <Tx x={270} y={646} size={15} fill={INKD}>ceritanya ditelusuri ke mitologi Buddha dari India</Tx>
       </g>
       <Stamp v={labels[1]} t={t} x={40} y={700} at={V} />
       <PikoM id="p-akubs" x={420} y={716} s={0.18} t={t} happyAt={V} />
@@ -661,46 +820,49 @@ const Gua: React.FC<Ctx> = (ctx) => {
   const cu = cueOf(ctx);
   const V = cu("Vonisnya", 8.6);
   const tC = cu("Gua Es", 3.2), tF = cu("nggak mencair", 6.0);
-  const cv = seg(t, tC - 0.6, tC + 0.6);
+  const cv = seg(t, tC - 0.8, tC + 0.6);
   const sp = (t * 3) % 6;
   return (
     <M>
+      <Cam t={t} z0={1.3} z1={1.3} dur={10} cx={270} cy={520} px0={78} px1={-78}>
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => <Conifer key={i} x={-40 + i * 100} y={330} s={0.9 + (i % 3) * 0.2} c={i % 2 ? "#1B4A31" : "#14392A"} />)}
+        <rect x={-60} y={328} width={660} height={20} fill="#2B2A30" />
+        <rect x={-60} y={348} width={660} height={480} fill="#1E1D24" />
+        {[[40, 400], [120, 560], [400, 430], [470, 600], [320, 700], [60, 700]].map(([cx, cy], i) => <ellipse key={i} cx={cx} cy={cy} rx={26} ry={12} fill="#2B2A32" />)}
+        <g opacity={cv}>
+          <path d="M120,330 H176 L210,580 H96 Z" fill={LANT_L} opacity={0.2} />
+          <path d="M24,580 L24,462 Q70,434 130,444 T250,440 L304,472 L332,542 L400,548 T516,542 L516,580 Z" fill="#0A1630" stroke={ICE} strokeWidth={3} strokeLinejoin="round" />
+          <path d="M24,580 L24,462 Q70,434 130,444 T250,440 L304,472 L332,542 L400,548 T516,542 L516,580 Z" fill="#3C7BFF" opacity={0.18} />
+          <ellipse cx={150} cy={560} rx={90} ry={26} fill={LANT_L} opacity={0.12} />
+          {[[70, 46, 22], [132, 62, 28], [196, 52, 22], [276, 34, 18]].map(([sx, h, w], i) => (
+            <path key={"c" + i} d={`M${sx - w / 2},${446 + (i % 2) * 2} L${sx},${446 + h} L${sx + w / 2},${446 + (i % 2) * 2} Z`} fill={ICE} stroke="#FFFFFF" strokeWidth={1.6} />
+          ))}
+          {[[96, 70, 24], [228, 76, 26]].map(([sx, h, w], i) => (
+            <path key={"s" + i} d={`M${sx - w / 2},580 L${sx - 3},${580 - h} L${sx + 3},${580 - h} L${sx + w / 2},580 Z`} fill="#A8DBF5" stroke="#FFFFFF" strokeWidth={1.6} />
+          ))}
+          <path d="M166,456 L162,580 H182 L178,456 Z" fill="#CDEBFB" stroke="#FFFFFF" strokeWidth={2} />
+          <path d="M168,470 V570" stroke="#FFFFFF" strokeWidth={2} opacity={0.6} />
+          {[[352, 548, 12], [392, 549, 14], [450, 546, 12]].map(([sx, sy, h], i) => <path key={"m" + i} d={`M${sx - 5},${sy} L${sx},${sy + h} L${sx + 5},${sy} Z`} fill={ICE} />)}
+          {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={40 + i * 42} cy={470 + ((i * 37) % 100)} r={1.6 + ((i + Math.floor(sp)) % 3) * 0.6} fill="#FFFFFF" opacity={0.35 + 0.5 * Math.abs(Math.sin(t * 3 + i))} />)}
+          <Hiker x={56} y={580} s={1} t={t} />
+          <path d="M66,508 L126,520 L126,500 Z" fill={LANT_L} opacity={0.35} />
+          <Hiker x={430} y={580} s={1} crouch />
+          <path d="M292,446 V580 M286,446 h12 M286,580 h12" stroke={YEL} strokeWidth={2.5} fill="none" />
+          <Tx x={298} y={512} size={13} fill={YEL} anchor="start">±3 m</Tx>
+          <path d="M486,548 V580 M480,548 h12 M480,580 h12" stroke={YEL} strokeWidth={2.5} fill="none" />
+          <Tx x={500} y={534} size={12} fill={YEL} anchor="end">±90 cm</Tx>
+        </g>
+      </Cam>
+      <Motes t={t} n={10} c={ICE} y0={260} y1={640} />
+      <Vig o={0.6} />
       <Head t={t} y={122} a="Di kawasan hutan ini" b="ADA GUA ES SETAHUN?" sb={40} />
-      {[0, 1, 2, 3, 4, 5].map((i) => <Conifer key={i} x={30 + i * 100} y={330} s={0.9 + (i % 3) * 0.2} c={i % 2 ? "#1B4A31" : "#14392A"} />)}
-      <rect x={0} y={328} width={540} height={20} fill="#2B2A30" />
-      <rect x={0} y={348} width={540} height={460} fill="#1E1D24" />
-      {[[40, 400], [120, 560], [400, 430], [470, 600], [320, 700], [60, 700]].map(([cx, cy], i) => <ellipse key={i} cx={cx} cy={cy} rx={26} ry={12} fill="#2B2A32" />)}
-      {/* gua es: lorong lava, bagian tinggi (tiang es ±3 m) lalu bagian rendah (langit-langit ±90 cm); 1 m ≈ 46 satuan */}
-      <g opacity={cv}>
-        <path d="M138,348 H164 L196,580 H108 Z" fill={LANT_L} opacity={0.16} />
-        <path d="M24,580 L24,462 Q70,434 130,444 T250,440 L304,472 L332,542 L400,548 T516,542 L516,580 Z" fill="#0A1630" stroke={ICE} strokeWidth={3} strokeLinejoin="round" />
-        <path d="M24,580 L24,462 Q70,434 130,444 T250,440 L304,472 L332,542 L400,548 T516,542 L516,580 Z" fill="#3C7BFF" opacity={0.16} />
-        {[[70, 46, 22], [132, 62, 28], [196, 52, 22], [276, 34, 18]].map(([sx, h, w], i) => (
-          <path key={"c" + i} d={`M${sx - w / 2},${446 + (i % 2) * 2} L${sx},${446 + h} L${sx + w / 2},${446 + (i % 2) * 2} Z`} fill={ICE} stroke="#FFFFFF" strokeWidth={1.6} />
-        ))}
-        {[[96, 70, 24], [228, 76, 26]].map(([sx, h, w], i) => (
-          <path key={"s" + i} d={`M${sx - w / 2},580 L${sx - 3},${580 - h} L${sx + 3},${580 - h} L${sx + w / 2},580 Z`} fill="#A8DBF5" stroke="#FFFFFF" strokeWidth={1.6} />
-        ))}
-        <path d="M166,456 L162,580 H182 L178,456 Z" fill="#CDEBFB" stroke="#FFFFFF" strokeWidth={2} />
-        <path d="M168,470 V570" stroke="#FFFFFF" strokeWidth={2} opacity={0.6} />
-        {[[352, 548, 12], [392, 549, 14], [450, 546, 12]].map(([sx, sy, h], i) => <path key={"m" + i} d={`M${sx - 5},${sy} L${sx},${sy + h} L${sx + 5},${sy} Z`} fill={ICE} />)}
-        {Array.from({ length: 8 }, (_, i) => <circle key={i} cx={60 + i * 56} cy={470 + ((i * 37) % 100)} r={1.6 + ((i + Math.floor(sp)) % 3) * 0.6} fill="#FFFFFF" opacity={0.35 + 0.5 * Math.abs(Math.sin(t * 3 + i))} />)}
-        <Hiker x={56} y={580} s={1} t={t} />
-        <Hiker x={430} y={580} s={1} crouch />
-        {/* penanda ukuran */}
-        <path d="M292,446 V580 M286,446 h12 M286,580 h12" stroke={YEL} strokeWidth={2.5} fill="none" />
-        <Tx x={298} y={512} size={13} fill={YEL} anchor="start">±3 m</Tx>
-        <path d="M486,548 V580 M480,548 h12 M480,580 h12" stroke={YEL} strokeWidth={2.5} fill="none" />
-        <Tx x={500} y={534} size={12} fill={YEL} anchor="end">±90 cm</Tx>
+      <g opacity={seg(t, tC, tC + 0.4)}>
+        <rect x={110} y={196} width={320} height={44} rx={22} fill={BONE} stroke={INKD} strokeWidth={4} />
+        <Tx x={270} y={226} size={22} fill={INKD}>Gua Es Narusawa</Tx>
       </g>
       <g opacity={seg(t, tC + 0.6, tC + 1.1)}>
-        <Chip x={60} y={604} w={420} h={32} size={15} k={1} fill={ICE}>lorong lava: dingin 0-3°C, tiang es sampai 3 m</Chip>
+        <Chip x={60} y={640} w={420} h={32} size={15} k={1} fill={ICE}>lorong lava: dingin 0-3°C, tiang es sampai 3 m</Chip>
       </g>
-      <g opacity={seg(t, tC, tC + 0.4)}>
-        <rect x={110} y={360} width={320} height={44} rx={22} fill={BONE} stroke={INKD} strokeWidth={4} />
-        <Tx x={270} y={390} size={22} fill={INKD}>Gua Es Narusawa</Tx>
-      </g>
-      {/* kalender 12 bulan: es tidak mencair */}
       <g opacity={seg(t, tF - 0.2, tF + 0.3)}>
         {["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].map((m, i) => (
           <g key={i} opacity={seg(t, tF + i * 0.08, tF + i * 0.08 + 0.2)}>
@@ -711,7 +873,6 @@ const Gua: React.FC<Ctx> = (ctx) => {
       </g>
       <Stamp v={labels[1]} t={t} x={40} y={745} at={V} />
       <PikoM id="p-akgua" x={430} y={725} s={0.15} t={t} happyAt={V} />
-      <Lantern x={420} y={790} s={0.5} t={t} />
     </M>
   );
 };
@@ -721,29 +882,26 @@ const Tutup: React.FC<Ctx> = (ctx) => {
   const cu = cueOf(ctx);
   const tq = cu("Daerah mana", 3.2);
   const cues = [cu("tiga mitos", 1.0), cu("dua sebagian", 1.5), cu("satu fakta", 2.0)];
-  const items: [string, number, string, string, number][] = [["MITOS", 3, BLOOD, "#FFFFFF", 110], ["SEBAGIAN", 2, YEL, INKD, 270], ["FAKTA", 1, TEAL, "#FFFFFF", 430]];
+  const items: [string, number, string, string, number][] = [["MITOS", 3, BLOOD, "#FFFFFF", 100], ["SEBAGIAN", 2, YEL, INKD, 270], ["FAKTA", 1, TEAL, "#FFFFFF", 440]];
   return (
     <M>
       <Stars t={t} />
-      <Title t={t} y={150} size={44} fill={BONE}>{(labels[0] ?? "SKOR AOKIGAHARA").toUpperCase()}</Title>
-      {items.map(([l, n, c, tc, cx], i) => {
-        const k = pop(t, cues[i]);
-        return (
-          <g key={l} opacity={clamp01(k * 1.5)} transform={`translate(${cx} 290) scale(${k})`}>
-            <circle r={76} fill={BONE} filter="url(#ak-sh)" />
-            <circle r={64} fill={c} />
-            <Tx x={0} y={24} size={72} fill={tc}>{String(n)}</Tx>
-            <Tx x={0} y={102} size={22} fill={BONE}>{l}</Tx>
-          </g>
-        );
-      })}
+      <Cam t={t} z0={1} z1={1.08} dur={8} cx={270} cy={500}>
+        <path d="M-20,190 C80,214 160,196 270,208 C380,196 470,214 560,190 V176 H-20 Z" fill="#050A09" />
+        <path d="M60,206 l-30,24 M170,200 l24,30 M360,200 l-20,28 M470,206 l26,26" stroke="#050A09" strokeWidth={6} strokeLinecap="round" />
+        {items.map(([l, n, c, tc, cx], i) => <Lamp key={l} x={cx} y={310} c={c} t={t} k={pop(t, cues[i])} n={String(n)} nc={tc} label={l} ph={i * 1.7} />)}
+        {Array.from({ length: 10 }, (_, i) => <Conifer key={i} x={10 + i * 58} y={812 + (i % 2) * 6} s={1.1 + (i % 3) * 0.25} c={i % 2 ? "#1B4A31" : "#14392A"} sway={Math.sin(t * 1.4 + i) * 1.4} />)}
+        <Fog y={770} t={t} o={0.3} />
+      </Cam>
+      <Motes t={t} n={14} />
+      <Vig o={0.5} />
+      <Title t={t} y={150} size={40} fill={BONE}>{(labels[0] ?? "SKOR AOKIGAHARA").toUpperCase()}</Title>
       <g opacity={seg(t, tq, tq + 0.6)} transform={`translate(0 ${(1 - seg(t, tq, tq + 0.6)) * 30})`}>
-        <rect x={50} y={470} width={440} height={80} rx={40} fill={BONE} />
-        <Tx x={270} y={522} size={28} fill={INKD}>{labels[1] ?? "Daerah mana berikutnya?"}</Tx>
+        <rect x={50} y={520} width={440} height={80} rx={40} fill={BONE} stroke={INKD} strokeWidth={4} />
+        <Tx x={270} y={572} size={28} fill={INKD}>{labels[1] ?? "Daerah mana berikutnya?"}</Tx>
       </g>
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <Conifer key={i} x={20 + i * 62} y={800} s={1 + (i % 3) * 0.2} c={i % 2 ? "#1B4A31" : "#14392A"} sway={Math.sin(t * 1.4 + i) * 1.4} />)}
-      <PikoM id="p-aktutup" x={200} y={590} s={0.3} t={t} happyAt={0} wave />
-      <Lantern x={186} y={716} s={0.9} t={t} />
+      <PikoM id="p-aktutup" x={200} y={640} s={0.26} t={t} happyAt={0} wave />
+      <Lantern x={186} y={744} s={0.9} t={t} />
     </M>
   );
 };
