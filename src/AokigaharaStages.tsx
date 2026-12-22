@@ -604,12 +604,12 @@ const Umur: React.FC<Ctx> = (ctx) => {
         <path d="M268,310 L274,310 L292,450 L360,860 L180,860 L250,450 Z" fill={LANT} opacity={hot * 0.9} />
         {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${200 + i * 28},${480 + i * 70} q${30 + i * 6},-14 ${60 + i * 10},0`} stroke={LANT_L} strokeWidth={4} fill="none" opacity={hot * (0.5 + 0.5 * Math.sin(t * 5 + i))} />)}
         {/* hutan tumbuh rapat, makin lebat ke arah penonton */}
-        {Array.from({ length: 34 }, (_, i) => {
-          const row = i % 4;
-          const ty = 520 + row * 90 + ((i * 17) % 30);
-          const tx = ((i * 97) % 600) - 30;
-          const sc = 0.4 + row * 0.28 + ((i * 7) % 5) * 0.03;
-          const k = seg(prog, 0.35 + (i % 8) * 0.06, 0.98);
+        {Array.from({ length: 70 }, (_, i) => {
+          const row = Math.floor(i / 14);
+          const ty = 470 + row * 85 + ((i * 17) % 34);
+          const tx = ((i * 137.5 + row * 41) % 600) - 30;
+          const sc = 0.45 + row * 0.3 + ((i * 7) % 5) * 0.04;
+          const k = seg(prog, 0.3 + (i % 10) * 0.05, 0.95);
           if (k <= 0) return null;
           return <Conifer key={i} x={tx} y={ty} s={sc * (0.1 + 0.9 * k)} c={i % 3 === 0 ? MOSS : i % 3 === 1 ? "#1F5236" : "#17432F"} sway={Math.sin(t * 1.3 + i) * 1.4} />;
         })}
@@ -781,17 +781,20 @@ const Ubasute: React.FC<Ctx> = (ctx) => {
             {/* panel 3: peta India ke Jepang */}
             {[0, 1, 2].map((i) => <path key={i} d={`M1010,${440 + i * 36} q30,-12 60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0`} stroke="#A38E62" strokeWidth={2.5} fill="none" opacity={0.6} />)}
             <path d="M1040,330 C1090,320 1150,340 1170,390 C1180,440 1130,500 1100,540 C1070,500 1040,430 1040,330 Z" fill="#7C8A56" stroke={ink} strokeWidth={3} />
-            <path d="M1090,340 L1090,300 M1080,312 h20" stroke={ink} strokeWidth={4} />
+            <path d="M1040,300 L1080,230 L1110,280 L1140,220 L1180,300 Z" fill="#8C7B5E" stroke={ink} strokeWidth={3} opacity={0.9} />
+            <path d="M1090,380 v-50 M1076,340 h28 M1082,326 h16 l-4,-12 h-8 z" stroke={ink} strokeWidth={4} fill="none" />
             <path d="M1075,420 l15,-34 l15,34 Z M1070,420 h40" fill="#4B3E2C" stroke={ink} strokeWidth={3} />
             <g fill="#7C8A56" stroke={ink} strokeWidth={3}>
               <ellipse cx={1410} cy={360} rx={20} ry={56} transform="rotate(25 1410 360)" />
               <ellipse cx={1380} cy={440} rx={16} ry={42} transform="rotate(35 1380 440)" />
               <ellipse cx={1340} cy={490} rx={22} ry={12} transform="rotate(20 1340 490)" />
+              <path d="M1384,376 L1408,326 L1432,376 Z" fill="#4B3E2C" />
+              <path d="M1398,344 L1408,326 L1418,344 Z" fill="#F4EFE0" />
             </g>
             <path d="M1110,520 C1200,430 1280,430 1350,470" stroke="#7A2B2B" strokeWidth={3} strokeDasharray="8 8" fill="none" />
-            <Tx x={1100} y={566} size={22} fill={ink}>India</Tx>
-            <Tx x={1380} y={546} size={22} fill="#7A2B2B">Jepang</Tx>
-            <g transform={`translate(${1110 + 240 * arc} ${500 - Math.sin(arc * Math.PI) * 52 - arc * 30})`} opacity={seg(t, tI - 0.3, tI)}>
+            <rect x={1066} y={448} width={80} height={28} rx={14} fill="#F4EFE0" stroke={ink} strokeWidth={2.5} /><Tx x={1106} y={469} size={19} fill={ink}>India</Tx>
+            <rect x={1335} y={526} width={90} height={28} rx={14} fill="#F4EFE0" stroke={ink} strokeWidth={2.5} /><Tx x={1380} y={547} size={19} fill="#7A2B2B">Jepang</Tx>
+            <g transform={`translate(${1110 + 240 * arc} ${500 - Math.sin(arc * Math.PI) * 52 - arc * 30}) scale(1.5)`} opacity={seg(t, tI - 0.3, tI)}>
               <path d="M-20,0 H20 L14,12 H-14 Z" fill="#5A3A20" stroke={ink} strokeWidth={2} />
               <path d="M2,0 V-28 L20,-8 Z" fill={BONE} stroke={ink} strokeWidth={2} />
               <circle cx={-6} cy={-10} r={5} fill="#E0AE86" stroke={ink} strokeWidth={1.5} /><path d="M-12,0 v-9 h12 v9" fill="#E08A30" stroke={ink} strokeWidth={1.5} />
