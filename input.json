@@ -7,7 +7,8 @@
     "provider": "gemini",
     "voiceName": "Sulafat",
     "speed": 1.12,
-    "style": "Bacakan dalam bahasa Indonesia seperti pencerita misteri yang seru: suara agak rendah dan tegang, tempo sedang cenderung cepat, ada tekanan dan jeda sangat singkat di kata penting, tidak lambat, tidak berbisik panjang, tidak mengantuk."
+    "style": "Bacakan dalam bahasa Indonesia seperti pencerita misteri yang seru: suara agak rendah dan tegang, tempo sedang cenderung cepat, ada tekanan dan jeda sangat singkat di kata penting, tidak lambat, tidak berbisik panjang, tidak mengantuk.",
+    "oneTake": true
   },
   "music": {
     "track": "upbeat"
