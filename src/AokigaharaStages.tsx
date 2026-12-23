@@ -405,7 +405,7 @@ const Cam: React.FC<{ t: number; z0?: number; z1?: number; dur?: number; cx?: nu
   return <g transform={`translate(${cx + px} ${cy}) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>;
 };
 
-const Trunk: React.FC<{ x: number; w: number; c?: string; y0?: number; y1?: number }> = ({ x, w, c = "#040C0A", y0 = 60, y1 = 1060 }) => {
+const Trunk: React.FC<{ x: number; w: number; c?: string; y0?: number; y1?: number }> = ({ x, w, c = "#040C0A", y0 = -300, y1 = 1060 }) => {
   const h = w / 2;
   return (
     <g>
