@@ -11,7 +11,8 @@
     "oneTake": true
   },
   "music": {
-    "track": "upbeat"
+    "track": "horror",
+    "volume": 0.15
   },
   "defaultSfx": "none",
   "theme": {
